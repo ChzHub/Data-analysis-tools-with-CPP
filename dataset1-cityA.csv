@@ -1,0 +1,6 @@
+ResidentID,Age,ModeOfTransport,DailyDistance (km),CarbonEmissionFactor(kg CO?/km) ,Average Day per Month
+A001,34,Car,15,0.21,25
+A002,42,Bus,12,0.05,26
+A003,28,Bicycle,8,0,26
+A004,55,Walking,3,0,23
+A005,38,Car,20,0.21,21
