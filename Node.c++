@@ -10,6 +10,7 @@ public:
     double DailyDistance, CarbonEmissionFactor;
     Node *next = nullptr;
 
+    // Default constructor
     Node()
     {
         Id = "";
@@ -21,6 +22,7 @@ public:
         next = NULL;
     }
 
+    // Parameterised Constructor
     Node(string Id, string ModeOfTransport, int Age, int AverageDayPerMonth, double DailyDistance, double CarbonEmissionFactor)
     {
         this->Id = Id;
@@ -32,6 +34,7 @@ public:
         this->next = nullptr;
     }
 
+    // Testing constructor
     Node(string Id)
     {
         this->Id = Id;
