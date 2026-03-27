@@ -294,23 +294,16 @@ LinkedList *AgeGroupCategorisation(LinkedList *currList, int startingAge, int en
     Node *ptr = nullptr;
     Node *temp = currList->head;
 
-    while (temp->next != NULL && temp != NULL)
+    while (temp->next != NULL && temp != NULL && temp->Age >= startingAge && temp->Age <= endingAge)
     {
-        if (temp->Age >= startingAge && temp->Age <= endingAge)
-        {
 
-            ptr = temp;
-            if (newList->head == NULL)
-            {
-                newList->head = ptr;
-            }
-
-            temp = temp->next;
-        }
-        else
+        ptr = temp;
+        if (newList->head == NULL)
         {
-            break;
+            newList->head = ptr;
         }
+
+        temp = temp->next;
     }
     currList->head = temp;
     ptr->next = nullptr;
