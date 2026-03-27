@@ -214,15 +214,20 @@ double averageCarbonEmission(LinkedList *list);
 
 int main()
 {
-    // Combine all datasets
+    /*=====================================================================================================================
+       1. Program Implementation
+     =====================================================================================================================
+   */
     LinkedList *myList = new LinkedList;
     PopulateList(myList, "dataset1-cityA.csv");
     PopulateList(myList, "dataset2-cityB.csv");
     PopulateList(myList, "dataset3-cityC.csv");
+
+    // Sort the list
     myList->BubbleSort();
 
     /*=====================================================================================================================
-
+        2. Age Group Categorization
       =====================================================================================================================
     */
     LinkedList *teenagerList = AgeGroupCategorisation(myList, 6, 17);
