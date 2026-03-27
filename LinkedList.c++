@@ -2,6 +2,8 @@
 #include <fstream>
 #include <sstream>
 #include <iostream>
+#include <bits/stdc++.h>
+#include <iomanip>
 #include "Node.c++"
 
 using namespace std;
@@ -16,13 +18,6 @@ public:
     // Destructor
     ~LinkedList()
     {
-        Node *curr = head;
-        while (curr != NULL)
-        {
-            Node *temp = curr;
-            curr = curr->next;
-            delete temp;
-        }
         cout << "Delete successful";
     }
 
@@ -107,7 +102,7 @@ public:
         // Loop every single node in the linked list, and print out the values
         while (curr != NULL)
         {
-            cout << curr->Id << " With Age: " << curr->Age << "    ";
+            cout << curr->Id << " With Age: " << curr->Age << endl;
             curr = curr->next;
         }
     }
@@ -144,9 +139,9 @@ public:
             // Loop until the last element of the list
             while (curr->next != NULL)
             {
-                // Print out the value
-                toString();
-                cout << endl;
+                // // Print out the value
+                // toString();
+                // cout << endl;
 
                 // Declare a variable to store the next position of the node
                 Node *next = curr->next;
@@ -201,25 +196,48 @@ public:
             itr++;
         }
     }
+
+    void DeleteFirst()
+    {
+        Node *temp = head;
+        head = temp->next;
+        delete temp;
+
+        cout << "This node has been deleted successfully!";
+    }
 };
-LinkedList PopulateList(string filePath);
+void PopulateList(LinkedList *list, string filePath);
+LinkedList *AgeGroupCategorisation(LinkedList *currList, int startingAge, int endingAge);
+string findHighestTransportMode(LinkedList *list);
+double totalCarbonEmission(LinkedList *list);
+double averageCarbonEmission(LinkedList *list);
 
 int main()
 {
-    LinkedList myList = PopulateList("dataset1-cityA.csv");
+    // Combine all datasets
+    LinkedList *myList = new LinkedList;
+    PopulateList(myList, "dataset1-cityA.csv");
+    PopulateList(myList, "dataset2-cityB.csv");
+    PopulateList(myList, "dataset3-cityC.csv");
+    myList->BubbleSort();
 
-    myList.BubbleSort();
+    /*=====================================================================================================================
 
-    // list.InsertAtHead("A001");
-    // list.InsertAtHead("A002");
-    // list.InsertAtTail("A003");
+      =====================================================================================================================
+    */
+    LinkedList *teenagerList = AgeGroupCategorisation(myList, 6, 17);
+
+    cout << "Age Group 6 - 17 (Children & Teenagers): " << endl;
+    cout << string(110, '-') << endl;
+    cout << "Most preferred mode of transport: " << findHighestTransportMode(teenagerList) << endl;
+    cout << "Total carbon emissions produced: " << totalCarbonEmission(teenagerList) << endl;
+    cout << "Average carbon emission per resident: " << averageCarbonEmission(teenagerList) << endl;
 }
 
 // Function to populate list with the dataset
-LinkedList PopulateList(string filePath)
+void PopulateList(LinkedList *list, string filePath)
 {
     // Declare a LinkedList an file object
-    LinkedList list;
     ifstream file(filePath);
     string line, header;
 
@@ -256,9 +274,138 @@ LinkedList PopulateList(string filePath)
         AverageDayPerMonth = stoi(placeholder);
 
         // Insert the node at the end of the list
-        list.InsertAtTail(Id, ModeOfTransport, Age, AverageDayPerMonth, DailyDistance, CarbonEmissionFactor);
+        list->InsertAtTail(Id, ModeOfTransport, Age, AverageDayPerMonth, DailyDistance, CarbonEmissionFactor);
     };
+}
 
-    // Return completed list
-    return list;
+/*  6–17: Children & Teenagers
+    18–25: University Students / Young Adults
+    26–45: Working Adults (Early Career)
+    46–60: Working Adults (Late Career)
+    61–100: Senior Citizens / Retirees
+ */
+
+// This is assuming that the list is sorted and only work sequentially
+// The new list continuously link nodes from currList head until the condition is not satisfied
+// Then break the link of the last node to null
+LinkedList *AgeGroupCategorisation(LinkedList *currList, int startingAge, int endingAge)
+{
+    LinkedList *newList = new LinkedList();
+    Node *ptr = nullptr;
+    Node *temp = currList->head;
+
+    while (temp->next != NULL && temp != NULL)
+    {
+        if (temp->Age >= startingAge && temp->Age <= endingAge)
+        {
+
+            ptr = temp;
+            if (newList->head == NULL)
+            {
+                newList->head = ptr;
+            }
+
+            temp = temp->next;
+        }
+        else
+        {
+            break;
+        }
+    }
+    currList->head = temp;
+    ptr->next = nullptr;
+
+    return newList;
+}
+
+// Function to get the most preferred transport node
+string findHighestTransportMode(LinkedList *list)
+{
+
+    // Declare temporary pointer to the head of the list, and individual transport mode counters
+    Node *temp = list->head;
+    int carCount, busCount, bicycleCount, walkingCount, schoolBusCount, carPoolCount;
+    carCount = busCount = bicycleCount = walkingCount = schoolBusCount = carPoolCount = 0;
+
+    // Loop through the entire list
+    while (temp != NULL)
+    {
+        // Identify the mode of transport for each node, then increment the corresponding counter by 1
+        if (temp->ModeOfTransport == "Car")
+        {
+            carCount++;
+        }
+        else if (temp->ModeOfTransport == "Bus")
+        {
+            busCount++;
+        }
+        else if (temp->ModeOfTransport == "Bicycle")
+        {
+            bicycleCount++;
+        }
+        else if (temp->ModeOfTransport == "Walking")
+        {
+            walkingCount++;
+        }
+        else if (temp->ModeOfTransport == "School Bus")
+        {
+            schoolBusCount++;
+        }
+        else
+        {
+            carPoolCount++;
+        }
+        temp = temp->next;
+    }
+
+    // Obtain the max value by comparing all of the counter
+    int maxValue = max({carCount, busCount, bicycleCount, walkingCount, schoolBusCount, carPoolCount});
+
+    // Identify which of the count has the max value then return the transportation mode
+    if (carCount == maxValue)
+    {
+        return "Car";
+    }
+    else if (busCount == maxValue)
+    {
+        return "Bus";
+    }
+    else if (bicycleCount == maxValue)
+    {
+        return "Bicycle";
+    }
+    else if (walkingCount == maxValue)
+    {
+        return "Walking";
+    }
+    else if (schoolBusCount == maxValue)
+    {
+        return "School Bus";
+    }
+    else
+    {
+        return "Car Pool";
+    }
+}
+
+// Function to calculate the total carbon emission in a list
+double totalCarbonEmission(LinkedList *list)
+{
+    Node *temp = list->head;
+    double total = 0;
+
+    // Loop through the list and sum the carbon emission for each of the node
+    while (temp != NULL)
+    {
+        total += temp->CarbonEmissionFactor;
+        temp = temp->next;
+    }
+
+    return total;
+}
+
+// Function to calculate the average carbon emission in a list
+double averageCarbonEmission(LinkedList *list)
+{
+    return totalCarbonEmission(list) / list->getLength();
 }
