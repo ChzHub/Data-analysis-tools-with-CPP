@@ -1,4 +1,3 @@
-#define _CRT_SECURE_NO_WARNINGS
 #include "../Header/assignment.hpp"
 #include <iostream>
 #include <string>
