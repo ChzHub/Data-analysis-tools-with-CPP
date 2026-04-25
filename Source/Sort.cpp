@@ -1,13 +1,17 @@
 #include <iostream>
 using namespace std;
 
-//this is the bubble sort
-void bubbleSort(int arr[], int n) {
-    for (int i = 0; i < n - 1; i++) {
+// this is the bubble sort
+void bubbleSort(int arr[], int n)
+{
+    for (int i = 0; i < n - 1; i++)
+    {
         bool swapped = false;
 
-        for (int j = 0; j < n - i - 1; j++) {
-            if (arr[j] > arr[j + 1]) {
+        for (int j = 0; j < n - i - 1; j++)
+        {
+            if (arr[j] > arr[j + 1])
+            {
                 int temp = arr[j];
                 arr[j] = arr[j + 1];
                 arr[j + 1] = temp;
@@ -20,7 +24,7 @@ void bubbleSort(int arr[], int n) {
     }
 }
 
-//this is merge
+// this is merge
 void merge(int arr[], int left, int mid, int right)
 {
     int n1 = mid - left + 1;
@@ -37,24 +41,30 @@ void merge(int arr[], int left, int mid, int right)
 
     int i = 0, j = 0, k = left;
 
-    while (i < n1 && j < n2) {
-        if (L[i] <= R[j]) {
+    while (i < n1 && j < n2)
+    {
+        if (L[i] <= R[j])
+        {
             arr[k] = L[i];
             i++;
-        } else {
+        }
+        else
+        {
             arr[k] = R[j];
             j++;
         }
         k++;
     }
 
-    while (i < n1) {
+    while (i < n1)
+    {
         arr[k] = L[i];
         i++;
         k++;
     }
 
-    while (j < n2) {
+    while (j < n2)
+    {
         arr[k] = R[j];
         j++;
         k++;
@@ -64,8 +74,10 @@ void merge(int arr[], int left, int mid, int right)
     delete[] R;
 }
 
-void mergeSort(int arr[], int left, int right) {
-    if (left < right) {
+void mergeSort(int arr[], int left, int right)
+{
+    if (left < right)
+    {
         int mid = (left + right) / 2;
 
         mergeSort(arr, left, mid);
@@ -75,14 +87,16 @@ void mergeSort(int arr[], int left, int right) {
     }
 }
 
-
-//this is the quick sort
-int partition(int arr[], int low, int high) {
+// this is the quick sort
+int partition(int arr[], int low, int high)
+{
     int pivot = arr[high];
     int i = low - 1;
 
-    for (int j = low; j < high; j++) {
-        if (arr[j] < pivot) {
+    for (int j = low; j < high; j++)
+    {
+        if (arr[j] < pivot)
+        {
             i++;
 
             int temp = arr[i];
@@ -98,8 +112,10 @@ int partition(int arr[], int low, int high) {
     return i + 1;
 }
 
-void quickSort(int arr[], int low, int high) {
-    if (low < high) {
+void quickSort(int arr[], int low, int high)
+{
+    if (low < high)
+    {
         int pi = partition(arr, low, high);
 
         quickSort(arr, low, pi - 1);

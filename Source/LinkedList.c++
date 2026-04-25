@@ -1,4 +1,4 @@
-#include "C:\\Users\\USER\\.vscode\\DataStructAssignment\\Header\\assignment.hpp"
+#include "..\\Header\\assignment.hpp"
 
 // Constructor
 LinkedList::LinkedList()
