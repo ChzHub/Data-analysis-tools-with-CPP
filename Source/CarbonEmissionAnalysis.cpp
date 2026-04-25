@@ -1,5 +1,5 @@
 #define _CRT_SECURE_NO_WARNINGS
-#include "../Header/assignment.hpp"   // Use existing LinkedList and Resident
+#include "../Header/assignment.hpp"
 #include <iostream>
 #include <string>
 #include <iomanip>
@@ -7,8 +7,6 @@
 #include <sstream>
 
 using namespace std;
-
-// ========== Global Helper Functions ==========
 
 // Load data from CSV file into the given LinkedList object (tail insertion to preserve order)
 bool loadFromCSV(LinkedList& list, const string& filename) {
@@ -109,10 +107,8 @@ void analyzeEmissions(LinkedList& list, int minAge, int maxAge, const string& gr
     cout << "----------------------------------------------------------------------\n\n";
 }
 
-// ========== main function ==========
+
 int main() {
-    // CSV file paths (relative to working directory, usually the .exe directory)
-    // If CSV files are placed in ./Source/Data/, adjust according to actual situation
     string files[] = {
         "Data/dataset1-cityA.csv",
         "Data/dataset2-cityB.csv",
@@ -133,8 +129,6 @@ int main() {
         analyzeEmissions(dataset, 26, 45, "26-45 (Working Adults - Early Career)");
         analyzeEmissions(dataset, 46, 60, "46-60 (Working Adults - Late Career)");
         analyzeEmissions(dataset, 61, 100, "61-100 (Senior Citizens / Retirees)");
-
-        // The dataset object will automatically call the destructor when it goes out of scope
     }
 
     return 0;
