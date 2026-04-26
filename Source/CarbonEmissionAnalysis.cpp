@@ -1,16 +1,11 @@
-#include "../Header/assignment.hpp"
-#include <iostream>
-#include <string>
-#include <iomanip>
-#include <fstream>
-#include <sstream>
-
-using namespace std;
+#include "LinkedList.c++"
 
 // Load data from CSV file into the given LinkedList object (tail insertion to preserve order)
-bool loadFromCSV(LinkedList& list, const string& filename) {
+bool loadFromCSV(LinkedList &list, const string &filename)
+{
     ifstream file(filename);
-    if (!file.is_open()) {
+    if (!file.is_open())
+    {
         cerr << "Error: Unable to open file " << filename << endl;
         return false;
     }
@@ -18,8 +13,10 @@ bool loadFromCSV(LinkedList& list, const string& filename) {
     string line;
     getline(file, line); // Skip header line
 
-    while (getline(file, line)) {
-        if (line.empty()) continue;
+    while (getline(file, line))
+    {
+        if (line.empty())
+            continue;
         stringstream ss(line);
         string token;
         string id, mode;
@@ -27,12 +24,18 @@ bool loadFromCSV(LinkedList& list, const string& filename) {
         double dist, factor;
 
         // Parse CSV line: ResidentID,Age,ModeOfTransport,DailyDistance,CarbonEmissionFactor,AverageDayPerMonth
-        getline(ss, token, ','); id = token;
-        getline(ss, token, ','); age = stoi(token);
-        getline(ss, token, ','); mode = token;
-        getline(ss, token, ','); dist = stod(token);
-        getline(ss, token, ','); factor = stod(token);
-        getline(ss, token, ','); days = stoi(token);
+        getline(ss, token, ',');
+        id = token;
+        getline(ss, token, ',');
+        age = stoi(token);
+        getline(ss, token, ',');
+        mode = token;
+        getline(ss, token, ',');
+        dist = stod(token);
+        getline(ss, token, ',');
+        factor = stod(token);
+        getline(ss, token, ',');
+        days = stoi(token);
 
         // Insert at the tail of the linked list
         list.InsertAtTail(id, mode, age, days, dist, factor);
@@ -44,33 +47,64 @@ bool loadFromCSV(LinkedList& list, const string& filename) {
 }
 
 // Return city label based on CSV dataset name
-string getCityLabel(const string& filename) {
-    if (filename.find("cityA") != string::npos) return "City A (Metropolitan City)";
-    if (filename.find("cityB") != string::npos) return "City B (University Town)";
-    if (filename.find("cityC") != string::npos) return "City C (Suburban/Rural Area)";
+string getCityLabel(const string &filename)
+{
+    if (filename.find("cityA") != string::npos)
+        return "City A (Metropolitan City)";
+    if (filename.find("cityB") != string::npos)
+        return "City B (University Town)";
+    if (filename.find("cityC") != string::npos)
+        return "City C (Suburban/Rural Area)";
     return filename;
 }
 
 // Perform carbon emission analysis for a specified age group (directly traverse the public head member of LinkedList)
-void analyzeEmissions(LinkedList& list, int minAge, int maxAge, const string& groupName) {
+void analyzeEmissions(LinkedList &list, int minAge, int maxAge, const string &groupName)
+{
     int bicycleCount = 0, walkingCount = 0, schoolBusCount = 0, carpoolCount = 0, carCount = 0, busCount = 0;
     double bicycleEmission = 0, walkingEmission = 0, schoolBusEmission = 0, carpoolEmission = 0, carEmission = 0, busEmission = 0;
     int totalResidents = 0;
     double totalEmissionAgeGroup = 0;
 
-    Resident* temp = list.head;   // Directly access public head
-    while (temp != nullptr) {
-        if (temp->Age >= minAge && temp->Age <= maxAge) {
+    Resident *temp = list.head; // Directly access public head
+    while (temp != nullptr)
+    {
+        if (temp->Age >= minAge && temp->Age <= maxAge)
+        {
             totalResidents++;
             double emission = temp->DailyDistance * temp->CarbonEmissionFactor * temp->AverageDayPerMonth;
             totalEmissionAgeGroup += emission;
 
-            if (temp->ModeOfTransport == "Bicycle") { bicycleCount++; bicycleEmission += emission; }
-            else if (temp->ModeOfTransport == "Walking") { walkingCount++; walkingEmission += emission; }
-            else if (temp->ModeOfTransport == "School Bus") { schoolBusCount++; schoolBusEmission += emission; }
-            else if (temp->ModeOfTransport == "Carpool") { carpoolCount++; carpoolEmission += emission; }
-            else if (temp->ModeOfTransport == "Car") { carCount++; carEmission += emission; }
-            else if (temp->ModeOfTransport == "Bus") { busCount++; busEmission += emission; }
+            if (temp->ModeOfTransport == "Bicycle")
+            {
+                bicycleCount++;
+                bicycleEmission += emission;
+            }
+            else if (temp->ModeOfTransport == "Walking")
+            {
+                walkingCount++;
+                walkingEmission += emission;
+            }
+            else if (temp->ModeOfTransport == "School Bus")
+            {
+                schoolBusCount++;
+                schoolBusEmission += emission;
+            }
+            else if (temp->ModeOfTransport == "Carpool")
+            {
+                carpoolCount++;
+                carpoolEmission += emission;
+            }
+            else if (temp->ModeOfTransport == "Car")
+            {
+                carCount++;
+                carEmission += emission;
+            }
+            else if (temp->ModeOfTransport == "Bus")
+            {
+                busCount++;
+                busEmission += emission;
+            }
         }
         temp = temp->next;
     }
@@ -80,25 +114,32 @@ void analyzeEmissions(LinkedList& list, int minAge, int maxAge, const string& gr
     cout << "Age Group: " << groupName << "\n";
     cout << "----------------------------------------------------------------------\n";
     cout << left << setw(20) << "Mode of Transport"
-        << setw(10) << "Count"
-        << setw(25) << "Total Emission (kg CO2)"
-        << "Average per Resident\n";
+         << setw(10) << "Count"
+         << setw(25) << "Total Emission (kg CO2)"
+         << "Average per Resident\n";
     cout << "----------------------------------------------------------------------\n";
 
-    auto printRow = [](const string& mode, int count, double totalEmission) {
+    auto printRow = [](const string &mode, int count, double totalEmission)
+    {
         double avg = (count == 0) ? 0 : (totalEmission / count);
         cout << left << setw(20) << mode
-            << setw(10) << count
-            << setw(25) << totalEmission
-            << avg << "\n";
-        };
+             << setw(10) << count
+             << setw(25) << totalEmission
+             << avg << "\n";
+    };
 
-    if (bicycleCount > 0) printRow("Bicycle", bicycleCount, bicycleEmission);
-    if (walkingCount > 0) printRow("Walking", walkingCount, walkingEmission);
-    if (schoolBusCount > 0) printRow("School Bus", schoolBusCount, schoolBusEmission);
-    if (carpoolCount > 0) printRow("Carpool", carpoolCount, carpoolEmission);
-    if (carCount > 0) printRow("Car", carCount, carEmission);
-    if (busCount > 0) printRow("Bus", busCount, busEmission);
+    if (bicycleCount > 0)
+        printRow("Bicycle", bicycleCount, bicycleEmission);
+    if (walkingCount > 0)
+        printRow("Walking", walkingCount, walkingEmission);
+    if (schoolBusCount > 0)
+        printRow("School Bus", schoolBusCount, schoolBusEmission);
+    if (carpoolCount > 0)
+        printRow("Carpool", carpoolCount, carpoolEmission);
+    if (carCount > 0)
+        printRow("Car", carCount, carEmission);
+    if (busCount > 0)
+        printRow("Bus", busCount, busEmission);
 
     cout << "----------------------------------------------------------------------\n";
     cout << "Total Emission for Age Group: " << totalEmissionAgeGroup << " kg CO2\n";
@@ -106,18 +147,19 @@ void analyzeEmissions(LinkedList& list, int minAge, int maxAge, const string& gr
     cout << "----------------------------------------------------------------------\n\n";
 }
 
-
-int main() {
+int main()
+{
     string files[] = {
         "Data/dataset1-cityA.csv",
         "Data/dataset2-cityB.csv",
-        "Data/dataset3-cityC.csv"
-    };
+        "Data/dataset3-cityC.csv"};
 
-    for (const string& file : files) {
-        LinkedList dataset;  // Create a new linked list object for each city
-        if (!loadFromCSV(dataset, file)) {
-            continue;   // Skip if the file cannot be opened
+    for (const string &file : files)
+    {
+        LinkedList dataset; // Create a new linked list object for each city
+        if (!loadFromCSV(dataset, file))
+        {
+            continue; // Skip if the file cannot be opened
         }
 
         cout << "\n=============== " << getCityLabel(file) << " ===============\n\n";

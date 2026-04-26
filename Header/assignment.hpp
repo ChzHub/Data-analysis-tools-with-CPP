@@ -54,6 +54,8 @@ public:
     Resident *merge(Resident *, Resident *);
 
     Resident *mergeSort(Resident *);
+
+    void PopulateList(LinkedList *, string);
 };
 
 #endif
