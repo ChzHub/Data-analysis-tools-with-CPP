@@ -66,7 +66,7 @@ void analyzeEmissions(LinkedList &list, int minAge, int maxAge, const string &gr
     int totalResidents = 0;
     double totalEmissionAgeGroup = 0;
 
-    Resident *temp = list.head; // Directly access public head
+    ResidentNode *temp = list.head; // Directly access public head
     while (temp != nullptr)
     {
         if (temp->Age >= minAge && temp->Age <= maxAge)
@@ -116,7 +116,7 @@ void analyzeEmissions(LinkedList &list, int minAge, int maxAge, const string &gr
     cout << left << setw(20) << "Mode of Transport"
          << setw(10) << "Count"
          << setw(25) << "Total Emission (kg CO2)"
-         << "Average per Resident\n";
+         << "Average per ResidentNode\n";
     cout << "----------------------------------------------------------------------\n";
 
     auto printRow = [](const string &mode, int count, double totalEmission)
