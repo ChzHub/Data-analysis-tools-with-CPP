@@ -1,10 +1,13 @@
 #include "Search.hpp"
 
-Resident* linear(Resident* head, int key) {
-    Resident* curr = head;
+ResidentNode *linear(ResidentNode *head, int key)
+{
+    ResidentNode *curr = head;
 
-    while (curr != NULL) {
-        if (curr->Age == key) {
+    while (curr != NULL)
+    {
+        if (curr->Age == key)
+        {
             return curr;
         }
         curr = curr->next;
@@ -41,11 +44,14 @@ int binary(int arr[], int left, int right, int key)
     return -1;
 }
 
-Resident* interpolation(Resident* head, int key) {
-    Resident* curr = head;
+ResidentNode *interpolation(ResidentNode *head, int key)
+{
+    ResidentNode *curr = head;
 
-    while (curr != NULL) {
-        if (curr->Age == key) {
+    while (curr != NULL)
+    {
+        if (curr->Age == key)
+        {
             return curr;
         }
         curr = curr->next;

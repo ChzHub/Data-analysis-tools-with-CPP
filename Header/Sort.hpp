@@ -13,9 +13,4 @@ int partition(int arr[], int low, int high);
 
 void insertionSort(int arr[], int n);
 
-void bubbleSort(Resident* head);
-
-Resident* mergeSort(Resident* head);
-Resident* merge(Resident* left, Resident* right);
-
 #endif

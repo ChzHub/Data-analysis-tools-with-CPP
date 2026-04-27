@@ -9,27 +9,28 @@
 
 using namespace std;
 
-struct Resident
+//======================================     Linked List Node and Class     =====================================================
+struct ResidentNode
 {
 public:
     string Id, ModeOfTransport;
     int Age, AverageDayPerMonth;
     double DailyDistance, CarbonEmissionFactor;
-    Resident *next;
+    ResidentNode *next;
 };
 
 class LinkedList
 {
 public:
     // Declare head pointer to store the first node of the list
-    Resident *head;
+    ResidentNode *head;
     int size;
 
     LinkedList();
     ~LinkedList();
 
     // Function to create a new node
-    Resident *createNewNode(string, string, int, int, double, double);
+    ResidentNode *createNewNode(string, string, int, int, double, double);
 
     // Function to create a new node and insert at the head (first node)
     void InsertAtHead(string, string, int, int, double, double);
@@ -51,11 +52,38 @@ public:
 
     void DeleteFirst();
 
-    Resident *merge(Resident *, Resident *);
+    ResidentNode *merge(ResidentNode *, ResidentNode *);
 
-    Resident *mergeSort(Resident *);
+    ResidentNode *mergeSort(ResidentNode *);
 
     void PopulateList(LinkedList *, string);
 };
 
-#endif
+//======================================     Analysis Utility Functions for Linked List    =====================================================
+void PopulateList(LinkedList *, string);
+
+LinkedList *AgeGroupCategorisation(LinkedList *, int, int);
+
+string findHighestTransportMode(LinkedList *);
+
+double totalCarbonEmission(LinkedList *);
+
+double averageCarbonEmission(LinkedList *);
+
+void printAgeGroupDetails(LinkedList *, string);
+
+//======================================     Sorting Algorithm for Linked List    =====================================================
+
+void bubbleSort(ResidentNode *);
+
+ResidentNode *mergeSort(ResidentNode *);
+
+ResidentNode *merge(ResidentNode *, ResidentNode *);
+
+//======================================     Searching Algorithm for Linked List    =====================================================
+
+ResidentNode *linear(ResidentNode *, int);
+
+ResidentNode *interpolation(ResidentNode *, int);
+
+#endif // End of file

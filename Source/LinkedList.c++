@@ -13,9 +13,9 @@ LinkedList::~LinkedList()
     cout << "Delete successful";
 }
 
-Resident *LinkedList::createNewNode(string Id, string ModeOfTransport, int Age, int AverageDayPerMonth, double DailyDistance, double CarbonEmissionFactor)
+ResidentNode *LinkedList::createNewNode(string Id, string ModeOfTransport, int Age, int AverageDayPerMonth, double DailyDistance, double CarbonEmissionFactor)
 {
-    Resident *newNode = new Resident;
+    ResidentNode *newNode = new ResidentNode;
     newNode->Id = Id;
     newNode->ModeOfTransport = ModeOfTransport;
     newNode->Age = Age;
@@ -23,7 +23,7 @@ Resident *LinkedList::createNewNode(string Id, string ModeOfTransport, int Age, 
     newNode->DailyDistance = DailyDistance;
     newNode->CarbonEmissionFactor = CarbonEmissionFactor;
     newNode->next = nullptr;
-    Resident *next = nullptr;
+    ResidentNode *next = nullptr;
 
     return newNode;
 }
@@ -32,7 +32,7 @@ Resident *LinkedList::createNewNode(string Id, string ModeOfTransport, int Age, 
 void LinkedList::InsertAtHead(string Id, string ModeOfTransport, int Age, int AverageDayPerMonth, double DailyDistance, double CarbonEmissionFactor)
 {
     // Create new node object
-    Resident *node = createNewNode(Id, ModeOfTransport, Age, AverageDayPerMonth, DailyDistance, CarbonEmissionFactor);
+    ResidentNode *node = createNewNode(Id, ModeOfTransport, Age, AverageDayPerMonth, DailyDistance, CarbonEmissionFactor);
     size++; // Increment the size
 
     // If there is no node yet, the current node becomes the head
@@ -51,7 +51,7 @@ void LinkedList::InsertAtHead(string Id, string ModeOfTransport, int Age, int Av
 void LinkedList::InsertAtHead(string Id, int Age)
 {
     // Create new node object
-    Resident *node = new Resident();
+    ResidentNode *node = new ResidentNode();
     node->Id = Id;
     node->Age = Age;
     size++; // Increment the size
@@ -73,10 +73,10 @@ void LinkedList::InsertAtHead(string Id, int Age)
 void LinkedList::InsertAtTail(string Id, string ModeOfTransport, int Age, int AverageDayPerMonth, double DailyDistance, double CarbonEmissionFactor)
 {
     // Declare a temporary pointer to the head
-    Resident *curr = head;
+    ResidentNode *curr = head;
 
     // Create a new node object
-    Resident *node = createNewNode(Id, ModeOfTransport, Age, AverageDayPerMonth, DailyDistance, CarbonEmissionFactor);
+    ResidentNode *node = createNewNode(Id, ModeOfTransport, Age, AverageDayPerMonth, DailyDistance, CarbonEmissionFactor);
     size++; // Increment the size
 
     // If there is no node yet, the current node becomes the head
@@ -102,7 +102,7 @@ void LinkedList::InsertAtTail(string Id, string ModeOfTransport, int Age, int Av
 void LinkedList::displayList()
 {
     // Create a temporary address to the head
-    Resident *curr = head;
+    ResidentNode *curr = head;
 
     // Loop every single node in the linked list, and print out the values
     while (curr != NULL)
@@ -128,8 +128,8 @@ void LinkedList::BubbleSort()
     while (itr < len)
     {
         // Declare variabels to store the current and previous position of the node
-        Resident *curr = head;
-        Resident *prev = head;
+        ResidentNode *curr = head;
+        ResidentNode *prev = head;
 
         swapped = false;
 
@@ -138,7 +138,7 @@ void LinkedList::BubbleSort()
         {
 
             // Declare a variable to store the next position of the node
-            Resident *next = curr->next;
+            ResidentNode *next = curr->next;
 
             /*If the current value of the node is larger than the next node,
             then swap the values*/
@@ -193,14 +193,14 @@ void LinkedList::BubbleSort()
 
 void LinkedList::DeleteFirst()
 {
-    Resident *temp = head;
+    ResidentNode *temp = head;
     head = temp->next;
     delete temp;
 
     cout << "This node has been deleted successfully!";
 }
 
-Resident *LinkedList::merge(Resident *left, Resident *right)
+ResidentNode *LinkedList::merge(ResidentNode *left, ResidentNode *right)
 {
     if (left == NULL)
     {
@@ -223,14 +223,14 @@ Resident *LinkedList::merge(Resident *left, Resident *right)
     }
 }
 
-Resident *LinkedList::mergeSort(Resident *head)
+ResidentNode *LinkedList::mergeSort(ResidentNode *head)
 {
     if (head == NULL || head->next == NULL)
         return head;
 
-    Resident *slow = head;
-    Resident *fast = head;
-    Resident *prev = head;
+    ResidentNode *slow = head;
+    ResidentNode *fast = head;
+    ResidentNode *prev = head;
 
     while (fast != NULL && fast->next != NULL)
     {
@@ -242,8 +242,8 @@ Resident *LinkedList::mergeSort(Resident *head)
     // split into two halves
     prev->next = NULL;
 
-    Resident *left = mergeSort(head);
-    Resident *right = mergeSort(slow);
+    ResidentNode *left = mergeSort(head);
+    ResidentNode *right = mergeSort(slow);
     return merge(left, right);
 }
 
