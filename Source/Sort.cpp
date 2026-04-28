@@ -26,13 +26,13 @@ ResidentNode *mergeSort(ResidentNode *head) {
         return head;
 
     ResidentNode *slow = head;
-    ResidentNode *fast = head;
-
+    ResidentNode *fast = head->next;
+    
     while (fast && fast->next) {
         slow = slow->next;
         fast = fast->next->next;
     }
-
+    
     ResidentNode *mid = slow->next;
     slow->next = NULL;
 
@@ -42,6 +42,20 @@ ResidentNode *mergeSort(ResidentNode *head) {
     return merge(left, right);
 }
 
+ResidentNode* merge(ResidentNode* left, ResidentNode* right) {
+    if (!left) return right;
+    if (!right) return left;
+
+    if (left->Age <= right->Age) {
+        left->next = merge(left->next, right);
+        return left;
+    } else {
+        right->next = merge(left, right->next);
+        return right;
+    }
+}
+
+// this is merge
 void mergeSort(int arr[], int left, int right) {
     if (left < right) {
         int mid = (left + right) / 2;
@@ -53,35 +67,6 @@ void mergeSort(int arr[], int left, int right) {
     }
 }
 
-// i replaced it cause i think may not be the best idea
-ResidentNode *insertionSort(ResidentNode *head) {
-    if (head == NULL || head->next == NULL)
-        return head;
-
-    ResidentNode *sorted = NULL;
-    ResidentNode *curr = head;
-
-    while (curr != NULL) {
-        ResidentNode *next = curr->next;
-
-        if (sorted == NULL || curr->Age < sorted->Age) {
-            curr->next = sorted;
-            sorted = curr;
-        } else {
-            ResidentNode *temp = sorted;
-
-            while (temp->next != NULL && temp->next->Age < curr->Age) {
-                temp = temp->next;
-            }
-            curr->next = temp->next;
-            temp->next = curr;
-        }
-        curr = next;
-    }
-    return sorted;
-}
-
-// this is merge
 void merge(int arr[], int left, int mid, int right) {
     int n1 = mid - left + 1;
     int n2 = right - mid;
@@ -122,6 +107,34 @@ void merge(int arr[], int left, int mid, int right) {
 
     delete[] L;
     delete[] R;
+}
+
+// i replaced it cause i think may not be the best idea
+ResidentNode *insertionSort(ResidentNode *head) {
+    if (head == NULL || head->next == NULL)
+        return head;
+
+    ResidentNode *sorted = NULL;
+    ResidentNode *curr = head;
+
+    while (curr != NULL) {
+        ResidentNode *next = curr->next;
+
+        if (sorted == NULL || curr->Age < sorted->Age) {
+            curr->next = sorted;
+            sorted = curr;
+        } else {
+            ResidentNode *temp = sorted;
+
+            while (temp->next != NULL && temp->next->Age < curr->Age) {
+                temp = temp->next;
+            }
+            curr->next = temp->next;
+            temp->next = curr;
+        }
+        curr = next;
+    }
+    return sorted;
 }
 
 void insertionSort(int arr[], int n) {
