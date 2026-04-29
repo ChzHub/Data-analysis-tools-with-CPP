@@ -15,8 +15,37 @@ bool compare(ResidentNode *a, ResidentNode *b, string field)
     return a->Age <= b->Age;
 }
 
-// this is the bubble sort
-//[TODO] still need to make a linked list version
+ResidentNode* bubbleSort(ResidentNode* head, string field)
+{
+    if (!head) return head;
+
+    bool swapped;
+    ResidentNode* ptr;
+
+    do {
+        swapped = false;
+        ptr = head;
+
+        while (ptr->next != NULL)
+        {
+            if (!compare(ptr, ptr->next, field))
+            {
+                swap(ptr->Id, ptr->next->Id);
+                swap(ptr->ModeOfTransport, ptr->next->ModeOfTransport);
+                swap(ptr->Age, ptr->next->Age);
+                swap(ptr->AverageDayPerMonth, ptr->next->AverageDayPerMonth);
+                swap(ptr->DailyDistance, ptr->next->DailyDistance);
+                swap(ptr->CarbonEmissionFactor, ptr->next->CarbonEmissionFactor);
+
+                swapped = true;
+            }
+            ptr = ptr->next;
+        }
+
+    } while (swapped);
+
+    return head;
+}
 
 ResidentNode *mergeSort(ResidentNode *head, string field)
 {
@@ -60,37 +89,78 @@ ResidentNode *merge(ResidentNode *left, ResidentNode *right, string field)
     }
 }
 
-// i replaced it cause i think may not be the best idea
-ResidentNode *insertionSort(ResidentNode *head, string field)
+ResidentNode* quickSort(ResidentNode* head, string field)
 {
-    if (head == NULL || head->next == NULL)
+    if (!head || !head->next)
         return head;
 
-    ResidentNode *sorted = NULL;
-    ResidentNode *curr = head;
+    ResidentNode* pivot = head;
 
-    while (curr != NULL)
+    ResidentNode *less = NULL, *equal = NULL, *greater = NULL;
+
+    ResidentNode* curr = head;
+
+    while (curr)
     {
-        ResidentNode *next = curr->next;
+        ResidentNode* next = curr->next;
+        curr->next = NULL;
 
-        if (sorted == NULL || compare(curr, sorted, field))
+        if (compare(curr, pivot, field) && compare(pivot, curr, field))
         {
-            curr->next = sorted;
-            sorted = curr;
+            curr->next = equal;
+            equal = curr;
+        }
+        else if (compare(curr, pivot, field))
+        {
+            curr->next = less;
+            less = curr;
         }
         else
         {
-            ResidentNode *temp = sorted;
-
-            while (temp->next != NULL && !compare(curr, temp->next, field))
-            {
-                temp = temp->next;
-            }
-
-            curr->next = temp->next;
-            temp->next = curr;
+            curr->next = greater;
+            greater = curr;
         }
+
         curr = next;
     }
-    return sorted;
+
+    less = quickSort(less, field);
+    greater = quickSort(greater, field);
+
+    return concatenate(less, equal, greater);
+}
+
+ResidentNode* concatenate(ResidentNode* left, ResidentNode* middle, ResidentNode* right)
+{
+    ResidentNode* head = left;
+
+    if (left)
+    {
+        ResidentNode* temp = left;
+        while (temp->next) temp = temp->next;
+        temp->next = middle;
+    }
+    else
+    {
+        head = middle;
+    }
+
+    if (middle)
+    {
+        ResidentNode* temp = middle;
+        while (temp->next) temp = temp->next;
+        temp->next = right;
+    }
+    else if (head)
+    {
+        ResidentNode* temp = head;
+        while (temp->next) temp = temp->next;
+        temp->next = right;
+    }
+    else
+    {
+        head = right;
+    }
+
+    return head;
 }
