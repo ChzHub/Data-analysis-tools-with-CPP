@@ -1,3 +1,4 @@
+#include "..\\Header\\assignment.hpp"
 #include "Sort.hpp"
 #include <chrono>
 
@@ -19,4 +20,12 @@ void printTest(ResidentNode* head, string algorithm, string field, int size) {
     cout << "Field: " << field << endl;
     cout << "Time: " << timeTaken << " microseconds" << endl;
     cout << "Memory: " << memory << " bytes (estimated)" << endl;
+}
+
+int main() {
+    LinkedList list;
+    list.PopulateList(&list, "CityA.csv");
+    ResidentNode* head = list.head; 
+    printTest(head, "MERGE", "AGE", list.getSize());
+    return 0;
 }
