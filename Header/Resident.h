@@ -9,10 +9,9 @@ struct Resident {
     string Id, ModeOfTransport;
     int Age, AverageDayPerMonth;
     double DailyDistance, CarbonEmissionFactor;
-    Resident* next;
 
     Resident():  //Constructur
-        Id(""), ModeOfTransport(""), Age(0),AverageDayPerMonth(0),DailyDistance(0.0),CarbonEmissionFactor(0.0),next(nullptr){ }
+        Id(""), ModeOfTransport(""), Age(0),AverageDayPerMonth(0),DailyDistance(0.0),CarbonEmissionFactor(0.0){ }
 };
 
 struct AttributeResult {
@@ -40,8 +39,8 @@ struct AttributeResult {
     AttributeResult(AttributeResult&& other) noexcept    //&& represents a right-value reference
         : indices(other.indices), count(other.count), comparisons(other.comparisons), timeMicroseconds(other.timeMicroseconds), memoryBytes(other.memoryBytes) {  //1. Stealing resources from others
         
-        other.indices = nullptr;    //2. Make ìotherî point to nothing/empty
-        other.count = 0;      //3. Reset the state of ìotherî
+        other.indices = nullptr;    //2. Make ‚Äúother‚Äù point to nothing/empty
+        other.count = 0;      //3. Reset the state of ‚Äúother‚Äù
     }
 
     //Move assignment operator
