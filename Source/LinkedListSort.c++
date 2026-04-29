@@ -1,27 +1,27 @@
-#include "LinkedList.c++"
+#include "../Header/assignment.hpp"
 
-ResidentNode *mergeSort(ResidentNode *head)
-{
-    if (head == NULL || head->next == NULL)
-        return head;
+// ResidentNode *mergeSort(ResidentNode *head)
+// {
+//     if (head == NULL || head->next == NULL)
+//         return head;
 
-    ResidentNode *slow = head;
-    ResidentNode *fast = head;
+//     ResidentNode *slow = head;
+//     ResidentNode *fast = head;
 
-    while (fast && fast->next)
-    {
-        slow = slow->next;
-        fast = fast->next->next;
-    }
+//     while (fast && fast->next)
+//     {
+//         slow = slow->next;
+//         fast = fast->next->next;
+//     }
 
-    ResidentNode *mid = slow->next;
-    slow->next = NULL;
+//     ResidentNode *mid = slow->next;
+//     slow->next = NULL;
 
-    ResidentNode *left = mergeSort(head);
-    ResidentNode *right = mergeSort(mid);
+//     ResidentNode *left = mergeSort(head);
+//     ResidentNode *right = mergeSort(mid);
 
-    return merge(left, right);
-}
+//     return merge(left, right);
+// }
 
 // i replaced it cause i think may not be the best idea
 ResidentNode *insertionSort(ResidentNode *head)

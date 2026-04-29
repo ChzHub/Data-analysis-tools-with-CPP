@@ -1,4 +1,4 @@
-#include "Sort.hpp"
+#include "..\\Header\\Sort.hpp"
 
 bool compare(ResidentNode *a, ResidentNode *b, string field)
 {
@@ -143,19 +143,6 @@ void merge(int arr[], int left, int mid, int right)
 
     delete[] L;
     delete[] R;
-}
-
-void mergeSort(int arr[], int left, int right)
-{
-    if (left < right)
-    {
-        int mid = (left + right) / 2;
-
-        mergeSort(arr, left, mid);
-        mergeSort(arr, mid + 1, right);
-
-        merge(arr, left, mid, right);
-    }
 }
 
 // i replaced it cause i think may not be the best idea

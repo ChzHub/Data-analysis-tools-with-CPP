@@ -1,4 +1,4 @@
-#include "LinkedList.c++"
+#include "../Header/assignment.hpp"
 
 void bubbleSort(ResidentNode *head);
 

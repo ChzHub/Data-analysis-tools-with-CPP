@@ -1,4 +1,4 @@
-#include "..\\Header\\assignment.hpp"
+#include "../Header/assignment.hpp"
 
 // Constructor
 LinkedList::LinkedList()
@@ -213,6 +213,77 @@ void LinkedList::BubbleSort(int option, int *numberOfSwaps, size_t *memoryUsage)
             }
 
             tail = temp; // Make the current last value into tail
+            break;
+        }
+        // Increment iteration
+        itr++;
+    }
+}
+
+void LinkedList::BubbleSort(ResidentNode *head)
+{
+    int itr = 0, len = getSize();
+    bool swapped;
+
+    // Loop every node in the linked list
+    while (itr < len - 1)
+    {
+        // Declare variabels to store the current and previous position of the node
+        ResidentNode *curr = head;
+        ResidentNode *prev = nullptr;
+
+        swapped = false;
+
+        // Loop until the last element of the list
+        while (curr->next != NULL)
+        {
+
+            // Declare a variable to store the next position of the node
+            ResidentNode *next = curr->next;
+
+            /*If the current value of the node is larger than the next node,
+            then swap the values*/
+
+            if (curr->Age > next->Age)
+            {
+                swapped = true;
+                /*If the current position is the head, then
+                  swap the position of the current node with the next node, and
+                  modify the head pointer
+                */
+                if (curr == head)
+                {
+                    curr->next = next->next;
+                    next->next = curr;
+                    prev = next;
+                    head = prev;
+                }
+                else
+                {
+                    /*
+                    Else, keep track of the previous position,
+                    then swap the position of the next node with the current node,
+                    link the previous node to the next node, and move the previous node to next
+                     */
+                    curr->next = next->next;
+                    next->next = curr;
+                    prev->next = next;
+                    prev = next;
+                }
+
+                // Continue the loop to compare with other nodes
+                continue;
+            }
+
+            // If the next node has a larger value, move the previous position to current position, and current position to the next node
+            prev = curr;
+            curr = curr->next;
+        }
+
+        // Break the loop if all nodes are sorted
+        if (!swapped)
+        {
+
             break;
         }
         // Increment iteration

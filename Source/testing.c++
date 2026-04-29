@@ -2,7 +2,7 @@
 #include <fstream>
 #include <sstream>
 #include <chrono>
-#include "LinkedList.c++"
+#include "../Header/assignment.hpp"
 using namespace std;
 using namespace std::chrono;
 
@@ -352,11 +352,11 @@ int main()
     displayList(arr, count);
 
     int startVal = 6;
-    int endVal = 100;
+    int endVal = 20;
 
     //===================    Unsorted Linear array vs Sorted Linear array          ===================================
 
-    // Unsorted linear search
+    // // Unsorted linear search
     // cout << endl
     //      << "Unsorted Linear Array: " << endl; // Linear Search
 
@@ -429,11 +429,10 @@ int main()
     // Sort the list
 
     cout << endl
-         << "Linear Search for Linked List: " << endl;
+         << "Bubble Sort in Linked List: " << endl;
 
     auto sortedList = steady_clock::now();
-    myList->mergeSort(myList->head);
-    myList->displayList();
+    myList->BubbleSort(myList->head);
     // linearSearchForAgeGroup(myList->head, startVal, endVal);
 
     auto endList = steady_clock::now();
@@ -442,12 +441,11 @@ int main()
     // Sort the array
 
     cout << endl
-         << "Linear Search for Array: " << endl; // Linear Search
+         << "Bubble Sort in Array: " << endl; // Linear Search
 
     // Sorted linear search in array
     auto sortedStart = steady_clock::now();
     bubbleSort(arr, count);
-    displayList(arr, count);
     // linearSearchForAgeGroup(arr, count, startVal, endVal);
 
     // End time
@@ -455,8 +453,8 @@ int main()
     auto arrayDuration = duration_cast<microseconds>(sortedEnd - sortedStart);
 
     cout << endl
-         << "Time elapsed for linked list linear search: " << listDuration.count();
+         << "Time elapsed for linked list Bubble Sort: " << listDuration.count();
 
     cout << endl
-         << "Time elapsed for array linear search: " << arrayDuration.count();
+         << "Time elapsed for array Bubble Sort: " << arrayDuration.count();
 }

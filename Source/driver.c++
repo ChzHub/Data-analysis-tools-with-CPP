@@ -1,4 +1,4 @@
-#include "LinkedListAnalysisUtil.c++"
+#include "../Header/assignment.hpp"
 
 void checkInput(int *option);
 void displayDatasetSelection();
@@ -23,35 +23,8 @@ int main()
     checkInput(&option);
 
     datasetOperation(myList, option);
-    myList->displayList();
-    cout << myList->size;
     displayOperationMenu(myList);
   }
-
-  /*=====================================================================================================================
-      2. Age Group Categorization
-    =====================================================================================================================
-  */
-
-  // Children & Teenager
-  LinkedList *teenagerList = AgeGroupCategorisation(myList, 6, 17);
-  printAgeGroupDetails(teenagerList, "Age Group 6 - 17 (Children & Teenagers): ");
-
-  // University Students / Young Adults
-  LinkedList *uniStudList = AgeGroupCategorisation(myList, 18, 25);
-  printAgeGroupDetails(uniStudList, "Age Group 18-25 (University Students / Young Adults): ");
-
-  // Working Adults (Early Career)
-  LinkedList *earlyWorkingAdult = AgeGroupCategorisation(myList, 26, 45);
-  printAgeGroupDetails(earlyWorkingAdult, "Age Group 26-45 (Working Adults (Early Career)): ");
-
-  // Working Adults (Late Career)
-  LinkedList *lateWorkingAdult = AgeGroupCategorisation(myList, 46, 60);
-  printAgeGroupDetails(lateWorkingAdult, "Age Group 46-60 (Working Adult (Late Career)): ");
-
-  // Working Adults (Early Career)
-  LinkedList *senior = AgeGroupCategorisation(myList, 61, 100);
-  printAgeGroupDetails(senior, "Age Group 61-100 (Senior): ");
 }
 
 void displayPerformanceMetrics(long duration, int numberOfSwaps, int dataSize, size_t memoryUsage)
@@ -126,6 +99,7 @@ void displayOperationMenu(LinkedList *myList)
   while (true)
   {
     cout << endl
+         << endl
          << "Please select your operations: " << endl;
     cout << "1. Display Dataset" << endl
          << "2. Age Group Categorisation" << endl
@@ -163,16 +137,41 @@ void sortExperiment(LinkedList *myList, int option)
   displayPerformanceMetrics(duration, numberOfSwaps, myList->getSize(), memoryUsage);
 }
 
+void ageGroupOperation(LinkedList *myList)
+{
+  // Children & Teenager
+  LinkedList *teenagerList = AgeGroupCategorisation(myList, 6, 17);
+  printAgeGroupDetails(teenagerList, "Age Group 6 - 17 (Children & Teenagers): ");
+
+  // University Students / Young Adults
+  LinkedList *uniStudList = AgeGroupCategorisation(myList, 18, 25);
+  printAgeGroupDetails(uniStudList, "Age Group 18-25 (University Students / Young Adults): ");
+
+  // Working Adults (Early Career)
+  LinkedList *earlyWorkingAdult = AgeGroupCategorisation(myList, 26, 45);
+  printAgeGroupDetails(earlyWorkingAdult, "Age Group 26-45 (Working Adults (Early Career)): ");
+
+  // Working Adults (Late Career)
+  LinkedList *lateWorkingAdult = AgeGroupCategorisation(myList, 46, 60);
+  printAgeGroupDetails(lateWorkingAdult, "Age Group 46-60 (Working Adult (Late Career)): ");
+
+  // Working Adults (Early Career)
+  LinkedList *senior = AgeGroupCategorisation(myList, 61, 100);
+  printAgeGroupDetails(senior, "Age Group 61-100 (Senior): ");
+}
+
 void operationMenuSelection(LinkedList *myList, int option)
 {
   switch (option)
   {
   case 1:
-    // Display List
+    // Display Dataset
     myList->displayList();
     break;
 
-  case 2: // Age Group Categorisation
+  case 2:
+    // Disply Age Group Analysis
+    ageGroupOperation(myList);
     break;
 
   case 3: // Carbon Analysis here

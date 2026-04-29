@@ -1,15 +1,4 @@
-#include "LinkedList.c++"
-
-// Function to print out details of each age group
-void printAgeGroupDetails(LinkedList *list, string title)
-{
-    cout << string(2, '\n') << string(110, '-') << endl;
-    cout << title << endl;
-    cout << string(110, '-') << endl;
-    cout << "Most preferred mode of transport: " << findHighestTransportMode(list) << endl;
-    cout << "Total carbon emissions produced: " << totalCarbonEmission(list) << endl;
-    cout << "Average carbon emission per resident: " << averageCarbonEmission(list) << endl;
-}
+#include "../Header/assignment.hpp"
 
 // Function to populate list with the dataset
 void PopulateList(LinkedList *list, string filePath)
@@ -60,12 +49,21 @@ void PopulateList(LinkedList *list, string filePath)
     };
 }
 
-/*  6–17: Children & Teenagers
-    18–25: University Students / Young Adults
-    26–45: Working Adults (Early Career)
-    46–60: Working Adults (Late Career)
-    61–100: Senior Citizens / Retirees
- */
+// Function to print out details of each age group
+void printAgeGroupDetails(LinkedList *list, string title)
+{
+    if (list == NULL)
+    {
+        return;
+    }
+
+    cout << string(2, '\n') << string(110, '-') << endl;
+    cout << title << endl;
+    cout << string(110, '-') << endl;
+    cout << "Most preferred mode of transport: " << findHighestTransportMode(list) << endl;
+    cout << "Total carbon emissions produced: " << totalCarbonEmission(list) << endl;
+    cout << "Average carbon emission per resident: " << averageCarbonEmission(list) << endl;
+}
 
 // The new list continuously link nodes from currList head until the condition is not satisfied
 // Then break the link of the last node to null
@@ -84,6 +82,11 @@ LinkedList *AgeGroupCategorisation(LinkedList *currList, int startingAge, int en
         }
 
         temp = temp->next;
+    }
+
+    if (newList->getSize() == 0)
+    {
+        return NULL;
     }
 
     return newList;

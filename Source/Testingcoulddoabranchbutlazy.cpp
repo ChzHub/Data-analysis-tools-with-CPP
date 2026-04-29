@@ -1,8 +1,9 @@
-#include "..\\Header\\assignment.hpp"
-#include "Sort.hpp"
+#include "LinkedList.c++"
+#include "Sort.cpp"
 #include <chrono>
 
-void printTest(ResidentNode* head, string algorithm, string field, int size) {
+void printTest(ResidentNode *head, string algorithm, string field, int size)
+{
     auto start = chrono::high_resolution_clock::now();
 
     if (algorithm == "MERGE")
@@ -22,10 +23,11 @@ void printTest(ResidentNode* head, string algorithm, string field, int size) {
     cout << "Memory: " << memory << " bytes (estimated)" << endl;
 }
 
-int main() {
+int main()
+{
     LinkedList list;
-    list.PopulateList(&list, "CityA.csv");
-    ResidentNode* head = list.head; 
+    list.PopulateList(&list, "Data/dataset1-cityA.csv");
+    ResidentNode *head = list.head;
     printTest(head, "MERGE", "AGE", list.getSize());
     return 0;
 }

@@ -52,6 +52,8 @@ public:
     // Function to sort the linked list using Bubble Sort algorithm
     void BubbleSort(int, int *, size_t *);
 
+    void BubbleSort(ResidentNode *);
+
     void DeleteFirst();
 
     ResidentNode *merge(ResidentNode *, ResidentNode *);
