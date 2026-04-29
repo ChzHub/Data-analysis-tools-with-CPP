@@ -4,10 +4,12 @@
 #include <fstream>
 #include <sstream>
 #include <iostream>
-#include <bits/stdc++.h>
+#include <limits>
 #include <iomanip>
+#include <chrono>
 
 using namespace std;
+using namespace std::chrono;
 
 //======================================     Linked List Node and Class     =====================================================
 struct ResidentNode
@@ -24,6 +26,7 @@ class LinkedList
 public:
     // Declare head pointer to store the first node of the list
     ResidentNode *head;
+    ResidentNode *tail;
     int size;
 
     LinkedList();
@@ -35,9 +38,6 @@ public:
     // Function to create a new node and insert at the head (first node)
     void InsertAtHead(string, string, int, int, double, double);
 
-    // TODO: REMOVE THIS (TESTING FUNCTION)
-    void InsertAtHead(string, int);
-
     // Function to create a new node to insert at tail (last node)
     void InsertAtTail(string, string, int, int, double, double);
 
@@ -47,8 +47,10 @@ public:
     // Find the size
     int getSize();
 
+    bool getCondition(ResidentNode *, ResidentNode *, int);
+
     // Function to sort the linked list using Bubble Sort algorithm
-    void BubbleSort();
+    void BubbleSort(int, int *, size_t *);
 
     void DeleteFirst();
 

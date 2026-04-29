@@ -23,19 +23,6 @@ ResidentNode *mergeSort(ResidentNode *head)
     return merge(left, right);
 }
 
-void mergeSort(int arr[], int left, int right)
-{
-    if (left < right)
-    {
-        int mid = (left + right) / 2;
-
-        mergeSort(arr, left, mid);
-        mergeSort(arr, mid + 1, right);
-
-        merge(arr, left, mid, right);
-    }
-}
-
 // i replaced it cause i think may not be the best idea
 ResidentNode *insertionSort(ResidentNode *head)
 {

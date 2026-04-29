@@ -92,76 +92,62 @@ LinkedList *AgeGroupCategorisation(LinkedList *currList, int startingAge, int en
 // Function to get the most preferred transport node
 string findHighestTransportMode(LinkedList *list)
 {
-
-    // Declare temporary pointer to the head of the list, and individual transport mode counters
     ResidentNode *temp = list->head;
-    int carCount, busCount, bicycleCount, walkingCount, schoolBusCount, carPoolCount;
-    carCount = busCount = bicycleCount = walkingCount = schoolBusCount = carPoolCount = 0;
 
-    // Loop through the entire list
+    int carCount = 0, busCount = 0, bicycleCount = 0;
+    int walkingCount = 0, schoolBusCount = 0, carPoolCount = 0;
+
     while (temp != NULL)
     {
-        // Identify the mode of transport for each node, then increment the corresponding counter by 1
         if (temp->ModeOfTransport == "Car")
-        {
             carCount++;
-        }
         else if (temp->ModeOfTransport == "Bus")
-        {
             busCount++;
-        }
         else if (temp->ModeOfTransport == "Bicycle")
-        {
             bicycleCount++;
-        }
         else if (temp->ModeOfTransport == "Walking")
-        {
             walkingCount++;
-        }
         else if (temp->ModeOfTransport == "School Bus")
-        {
             schoolBusCount++;
-        }
         else
-        {
             carPoolCount++;
-        }
+
         temp = temp->next;
     }
 
-    // Obtain the max value by comparing all of the counter
-    int maxValue = max({carCount, busCount, bicycleCount, walkingCount, schoolBusCount, carPoolCount});
+    int maxValue = carCount;
+    string mostUsed = "Car";
+
+    if (busCount > maxValue)
+    {
+        maxValue = busCount;
+        mostUsed = "Bus";
+    }
+    if (bicycleCount > maxValue)
+    {
+        maxValue = bicycleCount;
+        mostUsed = "Bicycle";
+    }
+    if (walkingCount > maxValue)
+    {
+        maxValue = walkingCount;
+        mostUsed = "Walking";
+    }
+    if (schoolBusCount > maxValue)
+    {
+        maxValue = schoolBusCount;
+        mostUsed = "School Bus";
+    }
+    if (carPoolCount > maxValue)
+    {
+        maxValue = carPoolCount;
+        mostUsed = "Car Pool";
+    }
 
     if (maxValue == 0)
-    {
         return "None";
-    }
 
-    // Identify which of the count has the max value then return the transportation mode
-    if (carCount == maxValue)
-    {
-        return "Car";
-    }
-    else if (busCount == maxValue)
-    {
-        return "Bus";
-    }
-    else if (bicycleCount == maxValue)
-    {
-        return "Bicycle";
-    }
-    else if (walkingCount == maxValue)
-    {
-        return "Walking";
-    }
-    else if (schoolBusCount == maxValue)
-    {
-        return "School Bus";
-    }
-    else
-    {
-        return "Car Pool";
-    }
+    return mostUsed;
 }
 
 // Function to calculate the total carbon emission in a list

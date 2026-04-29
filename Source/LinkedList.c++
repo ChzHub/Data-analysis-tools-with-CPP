@@ -4,6 +4,7 @@
 LinkedList::LinkedList()
 {
     head = nullptr;
+    tail = nullptr;
     size = 0;
 }
 
@@ -32,84 +33,80 @@ ResidentNode *LinkedList::createNewNode(string Id, string ModeOfTransport, int A
 void LinkedList::InsertAtHead(string Id, string ModeOfTransport, int Age, int AverageDayPerMonth, double DailyDistance, double CarbonEmissionFactor)
 {
     // Create new node object
-    ResidentNode *node = createNewNode(Id, ModeOfTransport, Age, AverageDayPerMonth, DailyDistance, CarbonEmissionFactor);
+    ResidentNode *resident = createNewNode(Id, ModeOfTransport, Age, AverageDayPerMonth, DailyDistance, CarbonEmissionFactor);
     size++; // Increment the size
 
-    // If there is no node yet, the current node becomes the head
+    // If there is no node yet, the current node becomes the head and tail
     if (head == NULL)
     {
-        head = node;
+        head = resident;
+        tail = resident;
+        return;
     }
     else
     {
-        // Else, link the new node to the head
-        node->next = head;
-        head = node;
-    }
-}
-
-void LinkedList::InsertAtHead(string Id, int Age)
-{
-    // Create new node object
-    ResidentNode *node = new ResidentNode();
-    node->Id = Id;
-    node->Age = Age;
-    size++; // Increment the size
-
-    // If there is no node yet, the current node becomes the head
-    if (head == NULL)
-    {
-        head = node;
-    }
-    else
-    {
-        // Else, link the new node to the head
-        node->next = head;
-        head = node;
+        // Else, link the new node to the head, then make the new node into head
+        resident->next = head;
+        head = resident;
     }
 }
 
 // Function to create a new node to insert at tail (last node)
 void LinkedList::InsertAtTail(string Id, string ModeOfTransport, int Age, int AverageDayPerMonth, double DailyDistance, double CarbonEmissionFactor)
 {
-    // Declare a temporary pointer to the head
-    ResidentNode *curr = head;
 
     // Create a new node object
-    ResidentNode *node = createNewNode(Id, ModeOfTransport, Age, AverageDayPerMonth, DailyDistance, CarbonEmissionFactor);
+    ResidentNode *resident = createNewNode(Id, ModeOfTransport, Age, AverageDayPerMonth, DailyDistance, CarbonEmissionFactor);
     size++; // Increment the size
 
     // If there is no node yet, the current node becomes the head
     if (head == NULL)
     {
-        head = node;
+        head = resident;
+        tail = resident;
         return;
     }
     else
     {
-        // Else, loop the linked list to the last element
-        while (curr->next != NULL)
-        {
-            curr = curr->next;
-        }
-
-        // Link the last element to the new node
-        curr->next = node;
+        // Else append the new node after the tail
+        tail->next = resident;
+        tail = resident; // Make the new node into the new tail
     }
 };
 
-// Function to print out all of the node in the linked list
 void LinkedList::displayList()
 {
-    // Create a temporary address to the head
     ResidentNode *curr = head;
 
-    // Loop every single node in the linked list, and print out the values
+    cout << "\n\n"
+         << string(110, '-') << endl;
+
+    cout << left
+         << setw(15) << "Resident ID"
+         << setw(10) << "Age"
+         << setw(25) << "Mode of Transport"
+         << setw(20) << "Daily Distance"
+         << setw(25) << "Carbon Emission Factor"
+         << setw(20) << "Avg Days/Month"
+         << endl;
+
+    cout << string(110, '-') << endl;
+
     while (curr != NULL)
     {
-        cout << curr->Id << " With Age: " << curr->Age << endl;
+        cout << left
+             << setw(15) << curr->Id
+             << setw(10) << curr->Age
+             << setw(25) << curr->ModeOfTransport
+             << setw(20) << curr->DailyDistance
+             << setw(25) << curr->CarbonEmissionFactor
+             << setw(20) << curr->AverageDayPerMonth
+             << endl;
+
         curr = curr->next;
     }
+
+    cout << string(110, '-') << endl;
 }
 
 // Function to get the length of the linked list
@@ -118,18 +115,39 @@ int LinkedList::getSize()
     return size;
 }
 
+// Function to dynamically assign condition based on user's option
+bool LinkedList::getCondition(ResidentNode *a, ResidentNode *b, int option)
+{
+    // Switch case
+    switch (option)
+    {
+    case 1:
+        return a->Age > b->Age; // If case 1, return Age condition
+    case 2:
+        return a->ModeOfTransport > b->ModeOfTransport; // If case 2, return mode of transport condition
+    case 3:
+        return a->DailyDistance > b->DailyDistance; // If case 3, return daily distance condition
+    case 4:
+        return a->CarbonEmissionFactor > b->CarbonEmissionFactor; // If case 4, return carbon emission factor condition
+    case 5:
+        return a->AverageDayPerMonth > b->AverageDayPerMonth; // If case 5, return average day per month condition
+    default:
+        return false;
+    }
+}
+
 // Function to sort the linked list using Bubble Sort algorithm
-void LinkedList::BubbleSort()
+void LinkedList::BubbleSort(int option, int *numberOfSwaps, size_t *memoryUsage)
 {
     int itr = 0, len = getSize();
     bool swapped;
 
     // Loop every node in the linked list
-    while (itr < len)
+    while (itr < len - 1)
     {
         // Declare variabels to store the current and previous position of the node
         ResidentNode *curr = head;
-        ResidentNode *prev = head;
+        ResidentNode *prev = nullptr;
 
         swapped = false;
 
@@ -143,10 +161,10 @@ void LinkedList::BubbleSort()
             /*If the current value of the node is larger than the next node,
             then swap the values*/
 
-            if (curr->Age > next->Age)
+            if (getCondition(curr, next, option))
             {
                 swapped = true;
-
+                *numberOfSwaps++;
                 /*If the current position is the head, then
                   swap the position of the current node with the next node, and
                   modify the head pointer
@@ -183,9 +201,20 @@ void LinkedList::BubbleSort()
         // Break the loop if all nodes are sorted
         if (!swapped)
         {
+
+            ResidentNode *temp = head; // Create temp pointer
+            // Add all memory usage of the algorithm
+            *memoryUsage += sizeof(int) * 2 + sizeof(swapped) + sizeof(ResidentNode) * 4;
+
+            // Loop until the last node
+            while (temp->next != nullptr)
+            {
+                temp = temp->next;
+            }
+
+            tail = temp; // Make the current last value into tail
             break;
         }
-
         // Increment iteration
         itr++;
     }

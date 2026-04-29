@@ -320,9 +320,21 @@ void linearSearchForAgeGroup(ResidentNode *head, int startValue, int endValue)
     }
 }
 
+//===========================   Performance Functions   ===========================
+// DO NOT DELETE
+void displayPerformanceMetrics(string operation, long duration, int iterations, int dataSize, size_t memoryUsage)
+{
+    cout << "Operation: " << operation << endl;
+    cout << "Execution Time: " << duration << "nanoseconds" << endl;
+    cout << "Comparisons: " << iterations << endl;
+    cout << "Data Size: " << dataSize << " elements" << endl;
+    cout << "Memory Usage (Array): " << memoryUsage << " bytes" << endl;
+    cout << endl;
+}
+
 int main()
 {
-    ResidentArr arr[2500];
+    ResidentArr arr[500];
 
     // Initialise count to keep track of size
     int count = 0;
@@ -339,7 +351,7 @@ int main()
     // Print the list
     displayList(arr, count);
 
-    int startVal = 30;
+    int startVal = 6;
     int endVal = 100;
 
     //===================    Unsorted Linear array vs Sorted Linear array          ===================================
@@ -409,42 +421,42 @@ int main()
 
     //====================     Sorted - Linear vs Sorted LinkedList          ===================================
 
-    // LinkedList *myList = new LinkedList();
-    // myList->PopulateList(myList, "Data/dataset1-cityA.csv");
-    // myList->PopulateList(myList, "Data/dataset2-cityB.csv");
-    // myList->PopulateList(myList, "Data/dataset3-cityc.csv");
+    LinkedList *myList = new LinkedList();
+    myList->PopulateList(myList, "Data/dataset1-cityA.csv");
+    myList->PopulateList(myList, "Data/dataset2-cityB.csv");
+    myList->PopulateList(myList, "Data/dataset3-cityc.csv");
 
-    // // Sort the list
+    // Sort the list
 
-    // cout << endl
-    //      << "Linear Search for Linked List: " << endl;
+    cout << endl
+         << "Linear Search for Linked List: " << endl;
 
-    // auto sortedList = steady_clock::now();
-    // myList->mergeSort(myList->head);
-    // myList->displayList();
-    // // linearSearchForAgeGroup(myList->head, startVal, endVal);
+    auto sortedList = steady_clock::now();
+    myList->mergeSort(myList->head);
+    myList->displayList();
+    // linearSearchForAgeGroup(myList->head, startVal, endVal);
 
-    // auto endList = steady_clock::now();
-    // auto listDuration = duration_cast<microseconds>(endList - sortedList);
+    auto endList = steady_clock::now();
+    auto listDuration = duration_cast<microseconds>(endList - sortedList);
 
-    // // Sort the array
+    // Sort the array
 
-    // cout << endl
-    //      << "Linear Search for Array: " << endl; // Linear Search
+    cout << endl
+         << "Linear Search for Array: " << endl; // Linear Search
 
-    // // Sorted linear search in array
-    // auto sortedStart = steady_clock::now();
-    // bubbleSort(arr, count);
-    // displayList(arr, count);
-    // // linearSearchForAgeGroup(arr, count, startVal, endVal);
+    // Sorted linear search in array
+    auto sortedStart = steady_clock::now();
+    bubbleSort(arr, count);
+    displayList(arr, count);
+    // linearSearchForAgeGroup(arr, count, startVal, endVal);
 
-    // // End time
-    // auto sortedEnd = steady_clock::now();
-    // auto arrayDuration = duration_cast<microseconds>(sortedEnd - sortedStart);
+    // End time
+    auto sortedEnd = steady_clock::now();
+    auto arrayDuration = duration_cast<microseconds>(sortedEnd - sortedStart);
 
-    // cout << endl
-    //      << "Time elapsed for linked list linear search: " << listDuration.count();
+    cout << endl
+         << "Time elapsed for linked list linear search: " << listDuration.count();
 
-    // cout << endl
-    //      << "Time elapsed for array linear search: " << arrayDuration.count();
+    cout << endl
+         << "Time elapsed for array linear search: " << arrayDuration.count();
 }

@@ -75,6 +75,19 @@ void merge(int arr[], int left, int mid, int right)
     delete[] R;
 }
 
+void mergeSort(int arr[], int left, int right)
+{
+    if (left < right)
+    {
+        int mid = (left + right) / 2;
+
+        mergeSort(arr, left, mid);
+        mergeSort(arr, mid + 1, right);
+
+        merge(arr, left, mid, right);
+    }
+}
+
 void insertionSort(int arr[], int n)
 {
     for (int i = 1; i < n; i++)
