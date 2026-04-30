@@ -148,7 +148,7 @@ AttributeResult binarySearchByDistance(Resident *array, int size, double thresho
 int findFirstIndexByDistance(Resident array[], int size, double distance, long long &comparisons);
 
 void printSearchResult(const AttributeResult &result, Resident arr[], const string &title);
-void printSearchAttributeResult(const string title, const AttributeResult &linearResultUnsort, const AttributeResult &linearResultSort, const AttributeResult &binaryResult);
+void printSearchAttributeResult(const string title, const AttributeResult &linearResultUnsort, const AttributeResult &binaryResult);
 
 void SearchAgeRang(Resident *array, Resident *temp, int size);
 void SearchMode(Resident *array, Resident *temp, int size);

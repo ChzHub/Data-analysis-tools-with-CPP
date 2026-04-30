@@ -205,7 +205,7 @@ int partition(Resident *array, int low, int high, int sortField)
 		{
 			i++;
 			Resident temp = array[i];
-			array[j] = array[j];
+			array[i] = array[j];
 			array[j] = temp;
 		}
 	}
