@@ -215,7 +215,7 @@ void analyzeEmissions(LinkedList& list, int minAge, int maxAge, const string& gr
     if (busCount > 0)
         printEmissionRow("Bus", busCount, busEmission);
 
-    cout << "----------------------------------------------------------------------\n";
+    cout << "--------------------------------------------------------------------\n";
     cout << "Total Emission for Age Group: "
          << totalEmissionAgeGroup << " kg CO2\n";
 
@@ -229,7 +229,7 @@ void analyzeEmissions(LinkedList& list, int minAge, int maxAge, const string& gr
          << (totalResidents > 0 ? totalEmissionAgeGroup / totalResidents : 0)
          << " kg CO2\n";
 
-    cout << "----------------------------------------------------------------------\n\n";
+    cout << "--------------------------------------------------------------------\n\n";
 }
 
 void performCarbonAnalysis(LinkedList& list, const string& cityLabel)
