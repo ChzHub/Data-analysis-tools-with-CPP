@@ -1,5 +1,5 @@
 #define _CRT_SECURE_NO_WARNINGS
-#include "LinkedList.c++"
+#include "LinkedList/LinkedList.c++"
 #include <iostream>
 #include <string>
 #include <iomanip>
