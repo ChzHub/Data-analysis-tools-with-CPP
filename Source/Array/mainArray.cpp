@@ -132,7 +132,7 @@ void SearchDistance(Resident *array, Resident *temp, int size)
 void runSearchExperiments(Resident data[], int size)
 {
     cout << "\n";
-    cout << "Search Experiment Report - Arrays vs Sorted Arrays" << endl;
+    cout << "Search Experiment Report - Unsorted Arrays vs Sorted Arrays" << endl;
     cout << "\n";
 
     cout << "\nData Size: " << size << " records" << endl;
@@ -248,9 +248,9 @@ void runSortingExperiments(Resident data[], int size)
     }
 
     // Delete the temporary arrays to free memory
-    delete bubbleTemp;
-    delete mergeTemp;
-    delete quickTemp;
+    delete[] bubbleTemp;
+    delete[] mergeTemp;
+    delete[] quickTemp;
 }
 
 int main()
