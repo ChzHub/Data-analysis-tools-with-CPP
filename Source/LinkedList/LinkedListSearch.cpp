@@ -1,8 +1,8 @@
-#include "Search.hpp"
+#include "../../Header/Search.hpp"
 
-ResidentNode* searchAgeGroup(ResidentNode* head, int minAge, int maxAge)
+ResidentNode *searchAgeGroup(ResidentNode *head, int minAge, int maxAge)
 {
-    ResidentNode* curr = head;
+    ResidentNode *curr = head;
 
     while (curr != NULL)
     {
@@ -15,9 +15,9 @@ ResidentNode* searchAgeGroup(ResidentNode* head, int minAge, int maxAge)
     return NULL;
 }
 
-ResidentNode* searchTransport(ResidentNode* head, string mode)
+ResidentNode *searchTransport(ResidentNode *head, string mode)
 {
-    ResidentNode* curr = head;
+    ResidentNode *curr = head;
 
     while (curr != NULL)
     {
@@ -30,9 +30,9 @@ ResidentNode* searchTransport(ResidentNode* head, string mode)
     return NULL;
 }
 
-ResidentNode* searchDistanceAbove(ResidentNode* head, double threshold)
+ResidentNode *searchDistanceAbove(ResidentNode *head, double threshold)
 {
-    ResidentNode* curr = head;
+    ResidentNode *curr = head;
 
     while (curr != NULL)
     {

@@ -356,37 +356,37 @@ int main()
 
     //===================    Unsorted Linear array vs Sorted Linear array          ===================================
 
-    // // Unsorted linear search
-    // cout << endl
-    //      << "Unsorted Linear Array: " << endl; // Linear Search
+    // Unsorted linear search
+    cout << endl
+         << "Unsorted Linear Array: " << endl; // Linear Search
 
-    // auto unsortedStart = steady_clock::now();
-    // unsortedLinearSearchForAgeGroup(arr, count, startVal, endVal);
+    auto unsortedStart = steady_clock::now();
+    unsortedLinearSearchForAgeGroup(arr, count, startVal, endVal);
 
-    // // End time
-    // auto unsortedEnd = steady_clock::now();
-    // auto unsortedDuration = duration_cast<microseconds>(unsortedEnd - unsortedStart);
+    // End time
+    auto unsortedEnd = steady_clock::now();
+    auto unsortedDuration = duration_cast<microseconds>(unsortedEnd - unsortedStart);
 
-    // // Sort the array
-    // bubbleSort(arr, count);
+    // Sort the array
+    bubbleSort(arr, count);
 
-    // // Sorted linear search in array
+    // Sorted linear search in array
 
-    // cout << endl
-    //      << "Linear Search: " << endl; // Linear Search
+    cout << endl
+         << "Linear Search: " << endl; // Linear Search
 
-    // auto sortedStart = steady_clock::now();
-    // linearSearchForAgeGroup(arr, count, startVal, endVal);
+    auto sortedStart = steady_clock::now();
+    linearSearchForAgeGroup(arr, count, startVal, endVal);
 
-    // // End time
-    // auto sortedEnd = steady_clock::now();
-    // auto sortedDuration = duration_cast<microseconds>(sortedEnd - sortedStart);
+    // End time
+    auto sortedEnd = steady_clock::now();
+    auto sortedDuration = duration_cast<microseconds>(sortedEnd - sortedStart);
 
-    // cout << endl
-    //      << "Time elapsed for unsorted linear search: " << unsortedDuration.count();
+    cout << endl
+         << "Time elapsed for unsorted linear search: " << unsortedDuration.count();
 
-    // cout << endl
-    //      << "Time elapsed for sorted linear search: " << sortedDuration.count();
+    cout << endl
+         << "Time elapsed for sorted linear search: " << sortedDuration.count();
 
     //====================     Sorted - Linear vs Binary          ===================================
     // LINEAR SEARCH
@@ -421,40 +421,45 @@ int main()
 
     //====================     Sorted - Linear vs Sorted LinkedList          ===================================
 
-    LinkedList *myList = new LinkedList();
-    myList->PopulateList(myList, "Data/dataset1-cityA.csv");
-    myList->PopulateList(myList, "Data/dataset2-cityB.csv");
-    myList->PopulateList(myList, "Data/dataset3-cityc.csv");
+    // LinkedList *myList = new LinkedList();
+    // myList->PopulateList(myList, "Data/dataset1-cityA.csv");
+    // myList->PopulateList(myList, "Data/dataset2-cityB.csv");
+    // myList->PopulateList(myList, "Data/dataset3-cityc.csv");
 
-    // Sort the list
+    // // Sort the list
 
-    cout << endl
-         << "Bubble Sort in Linked List: " << endl;
+    // cout << endl
+    //      << "Bubble Sort in Linked List: " << endl;
 
-    auto sortedList = steady_clock::now();
-    myList->BubbleSort(myList->head);
-    // linearSearchForAgeGroup(myList->head, startVal, endVal);
+    // auto sortedList = steady_clock::now();
+    // myList->BubbleSort(myList->head);
+    // // linearSearchForAgeGroup(myList->head, startVal, endVal);
 
-    auto endList = steady_clock::now();
-    auto listDuration = duration_cast<microseconds>(endList - sortedList);
+    // auto endList = steady_clock::now();
+    // auto listDuration = duration_cast<microseconds>(endList - sortedList);
 
-    // Sort the array
+    // LinkedList *newList = new LinkedList();
+    // newList->PopulateList(newList, "Data/dataset1-cityA.csv");
+    // newList->PopulateList(newList, "Data/dataset2-cityB.csv");
+    // newList->PopulateList(newList, "Data/dataset3-cityc.csv");
+    // newList->BubbleSort(newList->head);
 
-    cout << endl
-         << "Bubble Sort in Array: " << endl; // Linear Search
+    // // Sort the array
+    // cout << endl
+    //      << "Bubble Sort in Array: " << endl; // Linear Search
 
-    // Sorted linear search in array
-    auto sortedStart = steady_clock::now();
-    bubbleSort(arr, count);
-    // linearSearchForAgeGroup(arr, count, startVal, endVal);
+    // // Sorted linear search in array
+    // auto sortedStart = steady_clock::now();
+    // newList->mergeSort(newList->head);
+    // // linearSearchForAgeGroup(arr, count, startVal, endVal);
 
-    // End time
-    auto sortedEnd = steady_clock::now();
-    auto arrayDuration = duration_cast<microseconds>(sortedEnd - sortedStart);
+    // // End time
+    // auto sortedEnd = steady_clock::now();
+    // auto arrayDuration = duration_cast<microseconds>(sortedEnd - sortedStart);
 
-    cout << endl
-         << "Time elapsed for linked list Bubble Sort: " << listDuration.count();
+    // cout << endl
+    //      << "Time elapsed for linked list Bubble Sort: " << listDuration.count();
 
-    cout << endl
-         << "Time elapsed for array Bubble Sort: " << arrayDuration.count();
+    // cout << endl
+    //      << "Time elapsed for array Bubble Sort: " << arrayDuration.count();
 }

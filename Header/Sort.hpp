@@ -5,7 +5,7 @@
 #include <string>
 #include <iostream>
 
-bool compare(ResidentNode* a, ResidentNode* b, std::string field);
+bool compare(ResidentNode *a, ResidentNode *b, std::string field);
 
 void bubbleSort(int arr[], int n);
 
@@ -17,9 +17,9 @@ int partition(int arr[], int low, int high);
 
 void insertionSort(int arr[], int n);
 
-ResidentNode* mergeSort(ResidentNode* head, std::string field);
-ResidentNode* merge(ResidentNode* left, ResidentNode* right, std::string field);
+ResidentNode *mergeSort(ResidentNode *head, std::string field);
+ResidentNode *merge(ResidentNode *left, ResidentNode *right, std::string field);
 
-ResidentNode* insertionSort(ResidentNode* head, std::string field);
-
+ResidentNode *insertionSort(ResidentNode *head, std::string field);
+ResidentNode *concatenate(ResidentNode *left, ResidentNode *middle, ResidentNode *right);
 #endif

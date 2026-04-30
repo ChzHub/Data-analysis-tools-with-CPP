@@ -13,54 +13,65 @@
 using namespace std;
 using namespace chrono;
 
-struct Resident {
+struct Resident
+{
     string Id, ModeOfTransport;
     int Age, AverageDayPerMonth;
     double DailyDistance, CarbonEmissionFactor;
-    Resident* next;
+    Resident *next;
 
-    Resident():  //Constructur
-        Id(""), ModeOfTransport(""), Age(0),AverageDayPerMonth(0),DailyDistance(0.0),CarbonEmissionFactor(0.0),next(nullptr){ }
+    Resident() : // Constructur
+                 Id(""), ModeOfTransport(""), Age(0), AverageDayPerMonth(0), DailyDistance(0.0), CarbonEmissionFactor(0.0), next(nullptr)
+    {
+    }
 };
 
-struct AttributeResult {
-	int* indices;
-	int count;
-	long long comparisons;
-	double timeMicroseconds;
-	long long memoryBytes;
+struct AttributeResult
+{
+    int *indices;
+    int count;
+    long long comparisons;
+    double timeMicroseconds;
+    long long memoryBytes;
 
-    AttributeResult()  //Constructor
-        :indices(nullptr),count(0),comparisons(0),timeMicroseconds(0),memoryBytes(0){ }
+    AttributeResult() // Constructor
+        : indices(nullptr), count(0), comparisons(0), timeMicroseconds(0), memoryBytes(0)
+    {
+    }
 
-    ~AttributeResult() {  //Destructor
-        if (indices != nullptr) {
+    ~AttributeResult()
+    { // Destructor
+        if (indices != nullptr)
+        {
             delete[] indices;
             indices = nullptr;
         }
     }
 
-    //Copying is prohibited.
-    AttributeResult(const AttributeResult&) = delete;
-    AttributeResult& operator = (const AttributeResult&) = delete;
+    // Copying is prohibited.
+    AttributeResult(const AttributeResult &) = delete;
+    AttributeResult &operator=(const AttributeResult &) = delete;
 
-    //Move constructor
-    AttributeResult(AttributeResult&& other) noexcept    //&& represents a right-value reference
-        : indices(other.indices), count(other.count), comparisons(other.comparisons), timeMicroseconds(other.timeMicroseconds), memoryBytes(other.memoryBytes) {  //1. Stealing resources from others
-        
-        other.indices = nullptr;    //2. Make “other” point to nothing/empty
-        other.count = 0;      //3. Reset the state of “other”
+    // Move constructor
+    AttributeResult(AttributeResult &&other) noexcept //&& represents a right-value reference
+        : indices(other.indices), count(other.count), comparisons(other.comparisons), timeMicroseconds(other.timeMicroseconds), memoryBytes(other.memoryBytes)
+    { // 1. Stealing resources from others
+
+        other.indices = nullptr; // 2. Make other point to nothing/empty
+        other.count = 0;         // 3. Reset the state of other
     }
 
-    //Move assignment operator
-    //noexcept: Do not throw exceptions
-    //other: Temporary object
-    AttributeResult& operator = (AttributeResult&& other) noexcept {
-        if (this != &other) {     //Check self-assignment
+    // Move assignment operator
+    // noexcept: Do not throw exceptions
+    // other: Temporary object
+    AttributeResult &operator=(AttributeResult &&other) noexcept
+    {
+        if (this != &other)
+        { // Check self-assignment
 
-            delete[] indices;     //Release the resources of the current object
+            delete[] indices; // Release the resources of the current object
 
-            //Stealing resources from others
+            // Stealing resources from others
             indices = other.indices;
             count = other.count;
             comparisons = other.comparisons;
@@ -75,9 +86,10 @@ struct AttributeResult {
 };
 
 // ================= Dynamic Array =================
-class DynamicArray {
+class DynamicArray
+{
 private:
-    Resident* data;
+    Resident *data;
     int size;
     int capacity;
 
@@ -97,53 +109,52 @@ public:
 int getAgeGroup(int age);
 DynamicArray readCSV(string filename);
 
-void analyze(DynamicArray& residents, string cityName);
-void carbonAnalysis(DynamicArray& residents, string cityName);
+void analyze(DynamicArray &residents, string cityName);
+void carbonAnalysis(DynamicArray &residents, string cityName);
 
-
-void displayQ4FromArray(Resident* array, int size, string title);
-void displayQ5FromArray(Resident* array, int size, string title);
+void displayQ4FromArray(Resident *array, int size, string title);
+void displayQ5FromArray(Resident *array, int size, string title);
 void displayQ5(string filename, string title);
 void displayQ4(string data, string title);
 
-
-Resident* importCSV(string filename, int& size);
-Resident* integrateCSVFile(const string files[], int fileCount, int& totalSize);
-Resident* copyArray(Resident source[], int size);
+Resident *importCSV(string filename, int &size);
+Resident *integrateCSVFile(const string files[], int fileCount, int &totalSize);
+Resident *copyArray(Resident source[], int size);
 
 int compare(Resident a, Resident b, int sortField);
 
-void bubbleSort(Resident* array, int size, int sortField);
-void mergeCompare(Resident* array, int left, int mid, int right, int sortField);
-void mergeSort(Resident* array, int left, int right, int sortField);
-int partition(Resident* array, int low, int high, int sortField);
-void quickSort(Resident* array, int low, int high, int sortField);
+void bubbleSort(Resident *array, int size, int sortField);
+void mergeCompare(Resident *array, int left, int mid, int right, int sortField);
+void mergeSort(Resident *array, int left, int right, int sortField);
+int partition(Resident *array, int low, int high, int sortField);
+void quickSort(Resident *array, int low, int high, int sortField);
 
 AttributeResult BubbleResult(Resident array[], int size, int sortField);
 AttributeResult MergeResult(Resident array[], int left, int right, int sortField);
 AttributeResult QuickResult(Resident array[], int left, int right, int sortField);
 
 void runSortingExperiments(Resident data[], int size);
-void printSortResult(const AttributeResult& result, Resident array[]);
-void SortingSelect(Resident* temp, int size, int sortField, string title);
+void printSortResult(const AttributeResult &result, Resident array[]);
+void SortingSelect(Resident *temp, int size, int sortField, string title);
 
+AttributeResult unsortLinearSearchByAge(Resident *array, int size, int minAge, int maxAge);
+AttributeResult unsortLinearSearchByMode(Resident *array, int size, string mode);
+AttributeResult unsortLinearSearchByDistance(Resident *array, int size, double threshold, bool greaterThan);
 
+AttributeResult sortedLinearSearchByAge(Resident *array, int size, int minAge, int maxAge);
+AttributeResult sortedLinearSearchByMode(Resident *array, int size, string mode);
 
-AttributeResult linearSearchByAge(Resident *array,int size,int minAge,int maxAge);
-AttributeResult linearSearchByMode(Resident* array,int size,string mode);
-AttributeResult linearSearchByDistance(Resident* array,int size,double threshold,bool greaterThan);
+AttributeResult binarySearchByAge(Resident *array, int size, int minAge, int maxAge);
+AttributeResult binarySearchByMode(Resident *array, int size, const string &mode);
+AttributeResult binarySearchByDistance(Resident *array, int size, double threshold, bool greaterThan);
 
-AttributeResult binarySearchByAge(Resident* array, int size, int minAge, int maxAge);
-AttributeResult binarySearchByMode(Resident* array, int size, const string& mode);
-AttributeResult binarySearchByDistance(Resident* array, int size, double threshold, bool greaterThan);
+int findFirstIndexByDistance(Resident array[], int size, double distance, long long &comparisons);
 
-int findFirstIndexByDistance(Resident array[], int size, double distance, long long& comparisons);
+void printSearchResult(const AttributeResult &result, Resident arr[], const string &title);
+void printSearchAttributeResult(const string title, const AttributeResult &linearResultUnsort, const AttributeResult &linearResultSort, const AttributeResult &binaryResult);
 
-void printSearchResult(const AttributeResult& result, Resident arr[], const string& title);
-void printSearchAttributeResult(const string title, const AttributeResult& linearResultUnsort, const AttributeResult& linearResultSort, const AttributeResult& binaryResult);
-
-void SearchAgeRang(Resident* array, Resident* temp, int size);
-void SearchMode(Resident* array, Resident* temp, int size);
-void SearchDistance(Resident* array, Resident* temp, int size);
+void SearchAgeRang(Resident *array, Resident *temp, int size);
+void SearchMode(Resident *array, Resident *temp, int size);
+void SearchDistance(Resident *array, Resident *temp, int size);
 
 #endif

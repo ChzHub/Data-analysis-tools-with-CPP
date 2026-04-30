@@ -124,17 +124,20 @@ void displayOperationMenu(LinkedList *myList)
 
 void sortExperiment(LinkedList *myList, int option)
 {
+
+  //===================== Bubble Sort ====================================
   size_t memoryUsage = myList->getSize() * sizeof(ResidentNode);
   int numberOfSwaps = 0;
-
-  auto start = steady_clock::now();
+  auto bubbleStart = steady_clock::now();
   myList->BubbleSort(option, &numberOfSwaps, &memoryUsage);
-  auto end = steady_clock::now();
+  auto bubbleEnd = steady_clock::now();
+  long bubbleDur = duration_cast<nanoseconds>(bubbleEnd - bubbleStart).count();
 
-  long duration = duration_cast<nanoseconds>(end - start).count();
-  myList->displayList();
+  //===================== Merge Sort ====================================
 
-  displayPerformanceMetrics(duration, numberOfSwaps, myList->getSize(), memoryUsage);
+  //===================== Quick Sort ====================================
+
+  displayPerformanceMetrics(bubbleDur, numberOfSwaps, myList->getSize(), memoryUsage);
 }
 
 void ageGroupOperation(LinkedList *myList)

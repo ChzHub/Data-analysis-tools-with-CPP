@@ -1,4 +1,4 @@
-#include "..\\Header\\Sort.hpp"
+#include "../../Header/Sort.hpp"
 
 bool compare(ResidentNode *a, ResidentNode *b, string field)
 {
@@ -15,14 +15,16 @@ bool compare(ResidentNode *a, ResidentNode *b, string field)
     return a->Age <= b->Age;
 }
 
-ResidentNode* bubbleSort(ResidentNode* head, string field)
+ResidentNode *bubbleSort(ResidentNode *head, string field)
 {
-    if (!head) return head;
+    if (!head)
+        return head;
 
     bool swapped;
-    ResidentNode* ptr;
+    ResidentNode *ptr;
 
-    do {
+    do
+    {
         swapped = false;
         ptr = head;
 
@@ -89,20 +91,20 @@ ResidentNode *merge(ResidentNode *left, ResidentNode *right, string field)
     }
 }
 
-ResidentNode* quickSort(ResidentNode* head, string field)
+ResidentNode *quickSort(ResidentNode *head, string field)
 {
     if (!head || !head->next)
         return head;
 
-    ResidentNode* pivot = head;
+    ResidentNode *pivot = head;
 
     ResidentNode *less = NULL, *equal = NULL, *greater = NULL;
 
-    ResidentNode* curr = head;
+    ResidentNode *curr = head;
 
     while (curr)
     {
-        ResidentNode* next = curr->next;
+        ResidentNode *next = curr->next;
         curr->next = NULL;
 
         if (compare(curr, pivot, field) && compare(pivot, curr, field))
@@ -130,14 +132,15 @@ ResidentNode* quickSort(ResidentNode* head, string field)
     return concatenate(less, equal, greater);
 }
 
-ResidentNode* concatenate(ResidentNode* left, ResidentNode* middle, ResidentNode* right)
+ResidentNode *concatenate(ResidentNode *left, ResidentNode *middle, ResidentNode *right)
 {
-    ResidentNode* head = left;
+    ResidentNode *head = left;
 
     if (left)
     {
-        ResidentNode* temp = left;
-        while (temp->next) temp = temp->next;
+        ResidentNode *temp = left;
+        while (temp->next)
+            temp = temp->next;
         temp->next = middle;
     }
     else
@@ -147,14 +150,16 @@ ResidentNode* concatenate(ResidentNode* left, ResidentNode* middle, ResidentNode
 
     if (middle)
     {
-        ResidentNode* temp = middle;
-        while (temp->next) temp = temp->next;
+        ResidentNode *temp = middle;
+        while (temp->next)
+            temp = temp->next;
         temp->next = right;
     }
     else if (head)
     {
-        ResidentNode* temp = head;
-        while (temp->next) temp = temp->next;
+        ResidentNode *temp = head;
+        while (temp->next)
+            temp = temp->next;
         temp->next = right;
     }
     else
