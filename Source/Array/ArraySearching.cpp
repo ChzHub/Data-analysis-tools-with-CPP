@@ -1,7 +1,7 @@
 ﻿#include "../../Header/Resident.h"
 
 // unsort searching algorithm -- linear
-AttributeResult linearSearchSearchByAge(Resident *array, int size, int minAge, int maxAge)
+AttributeResult linearSearchByAge(Resident *array, int size, int minAge, int maxAge)
 {
 	AttributeResult result;
 
@@ -44,7 +44,7 @@ AttributeResult linearSearchSearchByAge(Resident *array, int size, int minAge, i
 	return result;
 }
 
-AttributeResult linearSearchSearchByMode(Resident *array, int size, string mode)
+AttributeResult linearSearchByMode(Resident *array, int size, string mode)
 {
 	AttributeResult result;
 
