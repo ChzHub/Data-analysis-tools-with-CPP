@@ -1,44 +1,53 @@
-#include "../../Header/Search.hpp"
+#include "../../Header/LinkedListSearch.hpp"
 
-ResidentNode *searchAgeGroup(ResidentNode *head, int minAge, int maxAge)
+ResidentNode *searchAgeGroup(ResidentNode *head, int minAge, int maxAge, int &comparisons, int &recordsFound)
 {
     ResidentNode *curr = head;
+    comparisons = 0;
+    recordsFound = 0;
 
     while (curr != NULL)
     {
+        comparisons++;
         if (curr->Age >= minAge && curr->Age <= maxAge)
         {
-            return curr;
+            recordsFound++;
         }
         curr = curr->next;
     }
     return NULL;
 }
 
-ResidentNode *searchTransport(ResidentNode *head, string mode)
+ResidentNode *searchTransport(ResidentNode *head, string mode, int &comparisons, int &recordsFound)
 {
     ResidentNode *curr = head;
+    comparisons = 0;
+    recordsFound = 0;
 
     while (curr != NULL)
     {
+        comparisons++;
         if (curr->ModeOfTransport == mode)
         {
-            return curr;
+            recordsFound++;
         }
         curr = curr->next;
     }
     return NULL;
 }
 
-ResidentNode *searchDistanceAbove(ResidentNode *head, double threshold)
+ResidentNode *searchDistanceAbove(ResidentNode *head, double threshold, int &comparisons, int &recordsFound)
 {
     ResidentNode *curr = head;
+    comparisons = 0;
+    recordsFound = 0;
 
     while (curr != NULL)
     {
+        comparisons++;
         if (curr->DailyDistance > threshold)
         {
-            return curr;
+            recordsFound++;
         }
         curr = curr->next;
     }

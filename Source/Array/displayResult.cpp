@@ -9,6 +9,7 @@ void displayQ4(string data, string title)
     // ================= Question 4 =================
     analyze(array, title);
 }
+
 void displayQ5(string data, string title)
 {
 

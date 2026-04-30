@@ -1,24 +1,51 @@
-#include "../../Header/assignment.hpp"
+#include "../../Header/LinkedList.hpp"
+
+void ageGroupCategorisation(LinkedList *myList)
+{
+    // Children & Teenager
+    LinkedList *teenagerList = getAgeGroups(myList, 6, 17);
+    printAgeGroupDetails(teenagerList, "Age Group 6 - 17 (Children & Teenagers): ");
+
+    // University Students / Young Adults
+    LinkedList *uniStudList = getAgeGroups(myList, 18, 25);
+    printAgeGroupDetails(uniStudList, "Age Group 18-25 (University Students / Young Adults): ");
+
+    // Working Adults (Early Career)
+    LinkedList *earlyWorkingAdult = getAgeGroups(myList, 26, 45);
+    printAgeGroupDetails(earlyWorkingAdult, "Age Group 26-45 (Working Adults (Early Career)): ");
+
+    // Working Adults (Late Career)
+    LinkedList *lateWorkingAdult = getAgeGroups(myList, 46, 60);
+    printAgeGroupDetails(lateWorkingAdult, "Age Group 46-60 (Working Adult (Late Career)): ");
+
+    // Working Adults (Early Career)
+    LinkedList *senior = getAgeGroups(myList, 61, 100);
+    printAgeGroupDetails(senior, "Age Group 61-100 (Senior): ");
+}
 
 // Function to print out details of each age group
-void printAgeGroupDetails(LinkedList *list, string title)
+void printAgeGroupDetails(LinkedList *myList, string title)
 {
-    if (list == NULL)
+    if (myList == NULL)
     {
         return;
     }
 
+    string mostUsed = findHighestTransportMode(myList);
+    double total = totalCarbonEmission(myList);
+    double avg = total / myList->getSize();
+
     cout << string(2, '\n') << string(110, '-') << endl;
     cout << title << endl;
     cout << string(110, '-') << endl;
-    cout << "Most preferred mode of transport: " << findHighestTransportMode(list) << endl;
-    cout << "Total carbon emissions produced: " << totalCarbonEmission(list) << endl;
-    cout << "Average carbon emission per resident: " << averageCarbonEmission(list) << endl;
+    cout << "Most preferred mode of transport: " << mostUsed << endl;
+    cout << "Total carbon emissions produced: " << total << endl;
+    cout << "Average carbon emission per resident: " << avg << endl;
 }
 
 // The new list continuously link nodes from currList head until the condition is not satisfied
 // Then break the link of the last node to null
-LinkedList *AgeGroupCategorisation(LinkedList *currList, int startingAge, int endingAge)
+LinkedList *getAgeGroups(LinkedList *currList, int startingAge, int endingAge)
 {
     LinkedList *newList = new LinkedList();
     ResidentNode *curr = nullptr;
@@ -37,6 +64,7 @@ LinkedList *AgeGroupCategorisation(LinkedList *currList, int startingAge, int en
 
     if (newList->getSize() == 0)
     {
+        delete newList;
         return NULL;
     }
 
@@ -113,21 +141,9 @@ double totalCarbonEmission(LinkedList *list)
     // Loop through the list and sum the carbon emission for each of the node
     while (temp != NULL)
     {
-        total += temp->CarbonEmissionFactor * temp->CarbonEmissionFactor * temp->DailyDistance;
+        total += temp->CarbonEmissionFactor * temp->DailyDistance * temp->AverageDayPerMonth;
         temp = temp->next;
     }
 
     return total;
-}
-
-// Function to calculate the average carbon emission in a list
-double averageCarbonEmission(LinkedList *list)
-{
-    int length = list->getSize();
-    if (length == 0)
-    {
-        return length;
-    }
-
-    return totalCarbonEmission(list) / list->getSize();
 }

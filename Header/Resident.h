@@ -137,12 +137,9 @@ void runSortingExperiments(Resident data[], int size);
 void printSortResult(const AttributeResult &result, Resident array[]);
 void SortingSelect(Resident *temp, int size, int sortField, string title);
 
-AttributeResult unsortLinearSearchByAge(Resident *array, int size, int minAge, int maxAge);
-AttributeResult unsortLinearSearchByMode(Resident *array, int size, string mode);
-AttributeResult unsortLinearSearchByDistance(Resident *array, int size, double threshold, bool greaterThan);
-
-AttributeResult sortedLinearSearchByAge(Resident *array, int size, int minAge, int maxAge);
-AttributeResult sortedLinearSearchByMode(Resident *array, int size, string mode);
+AttributeResult linearSearchByAge(Resident *array, int size, int minAge, int maxAge);
+AttributeResult linearSearchByMode(Resident *array, int size, string mode);
+AttributeResult linearSearchByDistance(Resident *array, int size, double threshold, bool greaterThan);
 
 AttributeResult binarySearchByAge(Resident *array, int size, int minAge, int maxAge);
 AttributeResult binarySearchByMode(Resident *array, int size, const string &mode);

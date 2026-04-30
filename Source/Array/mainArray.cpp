@@ -47,15 +47,13 @@ void SearchAgeRang(Resident *array, Resident *temp, int size)
 
     cout << "\nSearching for ages between " << minAge << " and " << maxAge << "..." << endl;
 
-    AttributeResult linearAgeUnsort = unsortLinearSearchByAge(array, size, minAge, maxAge);
-    AttributeResult linearAgeSort = sortedLinearSearchByAge(temp, size, minAge, maxAge);
+    AttributeResult linearAge = linearSearchByAge(array, size, minAge, maxAge);
     AttributeResult binaryAge = binarySearchByAge(temp, size, minAge, maxAge);
 
-    printSearchAttributeResult(title, linearAgeUnsort, linearAgeSort, binaryAge);
+    printSearchAttributeResult(title, linearAge, binaryAge);
 
-    printSearchResult(linearAgeUnsort, array, "Linear search results (unsort):");
-    printSearchResult(linearAgeSort, temp, "Linear search results (sort):");
-    printSearchResult(binaryAge, temp, "Binary search results :");
+    printSearchResult(linearAge, array, "Linear search results (Unsorted):");
+    printSearchResult(binaryAge, temp, "Binary search results (Sorted):");
 }
 
 void SearchMode(Resident *array, Resident *temp, int size)
@@ -74,14 +72,12 @@ void SearchMode(Resident *array, Resident *temp, int size)
         }
     } while (mode.empty());
 
-    AttributeResult linearTransportUnsort = unsortLinearSearchByMode(array, size, mode);
-    AttributeResult linearTransportSort = sortedLinearSearchByMode(temp, size, mode);
+    AttributeResult linearTransportUnsort = linearSearchByMode(array, size, mode);
     AttributeResult binaryTransport = binarySearchByMode(temp, size, mode);
 
-    printSearchAttributeResult(title, linearTransportUnsort, linearTransportSort, binaryTransport);
+    printSearchAttributeResult(title, linearTransportUnsort, binaryTransport);
 
     printSearchResult(linearTransportUnsort, array, "Linear search results (Unsorted):");
-    printSearchResult(linearTransportSort, temp, "Linear search results (Sorted):");
     printSearchResult(binaryTransport, temp, "Binary search results:");
 }
 void SearchDistance(Resident *array, Resident *temp, int size)
@@ -125,13 +121,11 @@ void SearchDistance(Resident *array, Resident *temp, int size)
         }
     }
 
-    AttributeResult linearDistanceUnsort = unsortLinearSearchByDistance(array, size, threshold, isGreater);
-    AttributeResult linearDistanceSort = unsortLinearSearchByDistance(array, size, threshold, isGreater);
+    AttributeResult linearDistanceUnsort = linearSearchByDistance(array, size, threshold, isGreater);
     AttributeResult binaryDistance = binarySearchByDistance(temp, size, threshold, isGreater);
-    printSearchAttributeResult(title, linearDistanceUnsort, linearDistanceSort, binaryDistance);
+    printSearchAttributeResult(title, linearDistanceUnsort, binaryDistance);
 
     printSearchResult(linearDistanceUnsort, array, "Linear search results (unsort):");
-    printSearchResult(linearDistanceSort, temp, "Linear search results (sort):");
     printSearchResult(binaryDistance, temp, "Binary search results:");
 }
 
@@ -399,7 +393,7 @@ int main()
     return 0;
 }
 
-void printSearchAttributeResult(const string title, const AttributeResult &linearResultUnsort, const AttributeResult &linearResultSort, const AttributeResult &binaryResult)
+void printSearchAttributeResult(const string title, const AttributeResult &linearResultUnsort, const AttributeResult &binaryResult)
 {
     cout << "\n ==================" << title << "================== " << endl;
     cout << endl;
@@ -408,14 +402,7 @@ void printSearchAttributeResult(const string title, const AttributeResult &linea
     cout << left << setw(25) << "   Records:" << right << setw(10) << linearResultUnsort.count << endl;
     cout << left << setw(25) << "   Number of comparisons:" << right << setw(10) << linearResultUnsort.comparisons << endl;
     cout << left << setw(25) << "   Execution Time:" << right << setw(10) << fixed << setprecision(3) << linearResultUnsort.timeMicroseconds << " microseconds" << endl;
-    cout << left << setw(25) << "   Memory usage:" << right << setw(10) << linearResultSort.memoryBytes << " bytes" << endl;
-    cout << endl;
-
-    cout << " Linear Search (Sorted): " << endl;
-    cout << left << setw(25) << "   Records:" << right << setw(10) << linearResultSort.count << endl;
-    cout << left << setw(25) << "   Number of comparisons:" << right << setw(10) << linearResultSort.comparisons << endl;
-    cout << left << setw(25) << "   Execution Time:" << right << setw(10) << fixed << setprecision(3) << linearResultSort.timeMicroseconds << " microseconds" << endl;
-    cout << left << setw(25) << "   Memory usage:" << right << setw(10) << linearResultSort.memoryBytes << " bytes" << endl;
+    cout << left << setw(25) << "   Memory usage:" << right << setw(10) << linearResultUnsort.memoryBytes << " bytes" << endl;
     cout << endl;
 
     cout << " Binary Search (Sorted):" << endl;

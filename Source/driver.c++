@@ -1,4 +1,4 @@
-#include "../Header/assignment.hpp"
+#include "../Header/LinkedList.hpp"
 
 void checkInput(int *option);
 void displayDatasetSelection();
@@ -66,21 +66,21 @@ void datasetOperation(LinkedList *myList, int option)
   {
 
   case 1:
-    PopulateList(myList, "Data/dataset1-cityA.csv");
+    importCSV(myList, "Data/dataset1-cityA.csv");
     break;
 
   case 2:
-    PopulateList(myList, "Data/dataset2-cityB.csv");
+    importCSV(myList, "Data/dataset2-cityB.csv");
     break;
 
   case 3:
-    PopulateList(myList, "Data/dataset3-cityc.csv");
+    importCSV(myList, "Data/dataset3-cityc.csv");
     break;
 
   case 4:
-    PopulateList(myList, "Data/dataset1-cityA.csv");
-    PopulateList(myList, "Data/dataset2-cityB.csv");
-    PopulateList(myList, "Data/dataset3-cityc.csv");
+    importCSV(myList, "Data/dataset1-cityA.csv");
+    importCSV(myList, "Data/dataset2-cityB.csv");
+    importCSV(myList, "Data/dataset3-cityc.csv");
     break;
 
   case 5:

@@ -60,13 +60,17 @@ public:
 
     ResidentNode *mergeSort(ResidentNode *);
 
-    void PopulateList(LinkedList *, string);
+    void importCSV(LinkedList *, string);
+
+    LinkedList *clone();
 };
 
 //======================================     Analysis Utility Functions for Linked List    =====================================================
-void PopulateList(LinkedList *, string);
+void importCSV(LinkedList *, string);
 
-LinkedList *AgeGroupCategorisation(LinkedList *, int, int);
+void ageGroupCategorisation(LinkedList *myList);
+
+LinkedList *getAgeGroups(LinkedList *, int, int);
 
 string findHighestTransportMode(LinkedList *);
 
