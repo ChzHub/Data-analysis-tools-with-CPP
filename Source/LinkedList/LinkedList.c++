@@ -1,4 +1,4 @@
-#include "../../Header/assignment.hpp"
+#include "../../Header/LinkedList.hpp"
 
 // Constructor
 LinkedList::LinkedList()
@@ -11,7 +11,22 @@ LinkedList::LinkedList()
 // Destructor
 LinkedList::~LinkedList()
 {
-    cout << "Delete successful";
+    // Declare temporary pointer for traversal
+    ResidentNode *temp = head;
+
+    // While temp is not null
+    while (temp != nullptr)
+    {
+
+        // Store the next node
+        ResidentNode *next = temp->next;
+
+        // Delete temp
+        delete temp;
+
+        // Move temp into next node
+        temp = next;
+    }
 }
 
 ResidentNode *LinkedList::createNewNode(string Id, string ModeOfTransport, int Age, int AverageDayPerMonth, double DailyDistance, double CarbonEmissionFactor)
@@ -347,7 +362,7 @@ ResidentNode *LinkedList::mergeSort(ResidentNode *head)
     return merge(left, right);
 }
 
-void LinkedList::PopulateList(LinkedList *list, string filePath)
+void LinkedList::importCSV(LinkedList *list, string filePath)
 {
     // Declare a LinkedList an file object
     ifstream file(filePath);
@@ -393,4 +408,26 @@ void LinkedList::PopulateList(LinkedList *list, string filePath)
         // Insert the node at the end of the list
         list->InsertAtTail(Id, ModeOfTransport, Age, AverageDayPerMonth, DailyDistance, CarbonEmissionFactor);
     };
+}
+
+LinkedList *LinkedList::clone()
+{
+    LinkedList *newList = new LinkedList();
+
+    ResidentNode *curr = this->head;
+
+    while (curr)
+    {
+        newList->InsertAtTail(
+            curr->Id,
+            curr->ModeOfTransport,
+            curr->Age,
+            curr->AverageDayPerMonth,
+            curr->DailyDistance,
+            curr->CarbonEmissionFactor);
+
+        curr = curr->next;
+    }
+
+    return newList;
 }

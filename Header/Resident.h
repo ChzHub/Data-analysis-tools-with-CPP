@@ -135,14 +135,11 @@ AttributeResult QuickResult(Resident array[], int left, int right, int sortField
 
 void runSortingExperiments(Resident data[], int size);
 void printSortResult(const AttributeResult &result, Resident array[]);
-void SortingSelect(Resident *temp, int size, int sortField, string title);
+void SortingSelect(Resident *bubbleTemp, Resident *mergeTemp, Resident *quickTemp, int size, int sortField, string title);
 
-AttributeResult unsortLinearSearchByAge(Resident *array, int size, int minAge, int maxAge);
-AttributeResult unsortLinearSearchByMode(Resident *array, int size, string mode);
-AttributeResult unsortLinearSearchByDistance(Resident *array, int size, double threshold, bool greaterThan);
-
-AttributeResult sortedLinearSearchByAge(Resident *array, int size, int minAge, int maxAge);
-AttributeResult sortedLinearSearchByMode(Resident *array, int size, string mode);
+AttributeResult linearSearchByAge(Resident *array, int size, int minAge, int maxAge);
+AttributeResult linearSearchByMode(Resident *array, int size, string mode);
+AttributeResult linearSearchByDistance(Resident *array, int size, double threshold, bool greaterThan);
 
 AttributeResult binarySearchByAge(Resident *array, int size, int minAge, int maxAge);
 AttributeResult binarySearchByMode(Resident *array, int size, const string &mode);
@@ -151,7 +148,7 @@ AttributeResult binarySearchByDistance(Resident *array, int size, double thresho
 int findFirstIndexByDistance(Resident array[], int size, double distance, long long &comparisons);
 
 void printSearchResult(const AttributeResult &result, Resident arr[], const string &title);
-void printSearchAttributeResult(const string title, const AttributeResult &linearResultUnsort, const AttributeResult &linearResultSort, const AttributeResult &binaryResult);
+void printSearchAttributeResult(const string title, const AttributeResult &linearResultUnsort, const AttributeResult &binaryResult);
 
 void SearchAgeRang(Resident *array, Resident *temp, int size);
 void SearchMode(Resident *array, Resident *temp, int size);

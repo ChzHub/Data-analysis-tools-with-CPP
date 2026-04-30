@@ -47,15 +47,13 @@ void SearchAgeRang(Resident *array, Resident *temp, int size)
 
     cout << "\nSearching for ages between " << minAge << " and " << maxAge << "..." << endl;
 
-    AttributeResult linearAgeUnsort = unsortLinearSearchByAge(array, size, minAge, maxAge);
-    AttributeResult linearAgeSort = sortedLinearSearchByAge(temp, size, minAge, maxAge);
+    AttributeResult linearAge = linearSearchByAge(array, size, minAge, maxAge);
     AttributeResult binaryAge = binarySearchByAge(temp, size, minAge, maxAge);
 
-    printSearchAttributeResult(title, linearAgeUnsort, linearAgeSort, binaryAge);
+    printSearchAttributeResult(title, linearAge, binaryAge);
 
-    printSearchResult(linearAgeUnsort, array, "Linear search results (unsort):");
-    printSearchResult(linearAgeSort, temp, "Linear search results (sort):");
-    printSearchResult(binaryAge, temp, "Binary search results :");
+    printSearchResult(linearAge, array, "Linear search results (Unsorted):");
+    printSearchResult(binaryAge, temp, "Binary search results (Sorted):");
 }
 
 void SearchMode(Resident *array, Resident *temp, int size)
@@ -74,14 +72,12 @@ void SearchMode(Resident *array, Resident *temp, int size)
         }
     } while (mode.empty());
 
-    AttributeResult linearTransportUnsort = unsortLinearSearchByMode(array, size, mode);
-    AttributeResult linearTransportSort = sortedLinearSearchByMode(temp, size, mode);
+    AttributeResult linearTransportUnsort = linearSearchByMode(array, size, mode);
     AttributeResult binaryTransport = binarySearchByMode(temp, size, mode);
 
-    printSearchAttributeResult(title, linearTransportUnsort, linearTransportSort, binaryTransport);
+    printSearchAttributeResult(title, linearTransportUnsort, binaryTransport);
 
     printSearchResult(linearTransportUnsort, array, "Linear search results (Unsorted):");
-    printSearchResult(linearTransportSort, temp, "Linear search results (Sorted):");
     printSearchResult(binaryTransport, temp, "Binary search results:");
 }
 void SearchDistance(Resident *array, Resident *temp, int size)
@@ -125,20 +121,18 @@ void SearchDistance(Resident *array, Resident *temp, int size)
         }
     }
 
-    AttributeResult linearDistanceUnsort = unsortLinearSearchByDistance(array, size, threshold, isGreater);
-    AttributeResult linearDistanceSort = unsortLinearSearchByDistance(array, size, threshold, isGreater);
+    AttributeResult linearDistanceUnsort = linearSearchByDistance(array, size, threshold, isGreater);
     AttributeResult binaryDistance = binarySearchByDistance(temp, size, threshold, isGreater);
-    printSearchAttributeResult(title, linearDistanceUnsort, linearDistanceSort, binaryDistance);
+    printSearchAttributeResult(title, linearDistanceUnsort, binaryDistance);
 
     printSearchResult(linearDistanceUnsort, array, "Linear search results (unsort):");
-    printSearchResult(linearDistanceSort, temp, "Linear search results (sort):");
     printSearchResult(binaryDistance, temp, "Binary search results:");
 }
 
 void runSearchExperiments(Resident data[], int size)
 {
     cout << "\n";
-    cout << "Search Experiment Report - Arrays vs Sorted Arrays" << endl;
+    cout << "Search Experiment Report - Unsorted Arrays vs Sorted Arrays" << endl;
     cout << "\n";
 
     cout << "\nData Size: " << size << " records" << endl;
@@ -162,7 +156,7 @@ void runSearchExperiments(Resident data[], int size)
     bool continueSearch = true;
     while (continueSearch)
     {
-        cout << "\n========================================" << endl;
+        cout << "\n=========================================================" << endl;
         cout << "Search Menu:" << endl;
         cout << "1. Search by age range" << endl;
         cout << "2. Search by mode of transportation" << endl;
@@ -212,7 +206,9 @@ void runSortingExperiments(Resident data[], int size)
     cout << "Size of each record: " << sizeof(Resident) << " byte" << endl;
     cout << "Total memory usage: " << (sizeof(Resident) * size) / 1024.0 << " KB" << endl;
 
-    Resident *temp = copyArray(data, size);
+    Resident *bubbleTemp = copyArray(data, size);
+    Resident *mergeTemp = copyArray(data, size);
+    Resident *quickTemp = copyArray(data, size);
 
     bool continueSort = true;
     while (continueSort)
@@ -231,13 +227,13 @@ void runSortingExperiments(Resident data[], int size)
         switch (searchNum)
         {
         case 1:
-            SortingSelect(temp, size, 1, "Experiment 1: Sorting by age");
+            SortingSelect(bubbleTemp, mergeTemp, quickTemp, size, 1, "Experiment 1: Sorting by age");
             break;
         case 2:
-            SortingSelect(temp, size, 2, "Experiment 2: Sorting by Daily Distance");
+            SortingSelect(bubbleTemp, mergeTemp, quickTemp, size, 2, "Experiment 2: Sorting by Daily Distance");
             break;
         case 3:
-            SortingSelect(temp, size, 3, "Experiment 3: Sorting by Carbon Emission Factor");
+            SortingSelect(bubbleTemp, mergeTemp, quickTemp, size, 3, "Experiment 3: Sorting by Carbon Emission Factor");
             break;
         case 4:
             cout << "Exiting search menu..." << endl;
@@ -251,8 +247,10 @@ void runSortingExperiments(Resident data[], int size)
         }
     }
 
-    // Clean up and sort the array
-    delete[] temp;
+    // Delete the temporary arrays to free memory
+    delete[] bubbleTemp;
+    delete[] mergeTemp;
+    delete[] quickTemp;
 }
 
 int main()
@@ -341,7 +339,7 @@ int main()
         bool continueMain = true;
         while (continueMain)
         {
-            cout << "\n========================================" << endl;
+            cout << "\n=========================================================" << endl;
             cout << "Main Menu:" << endl;
             cout << "1. Age Group Categorisation" << endl;
             cout << "2. Carbon Emission Analysis" << endl;
@@ -399,23 +397,16 @@ int main()
     return 0;
 }
 
-void printSearchAttributeResult(const string title, const AttributeResult &linearResultUnsort, const AttributeResult &linearResultSort, const AttributeResult &binaryResult)
+void printSearchAttributeResult(const string title, const AttributeResult &linearResultUnsort, const AttributeResult &binaryResult)
 {
-    cout << "\n ==================" << title << "================== " << endl;
+    cout << "\n ================== " << title << " [Array] ================== " << endl;
     cout << endl;
 
     cout << " Linear Search (Unsorted): " << endl;
     cout << left << setw(25) << "   Records:" << right << setw(10) << linearResultUnsort.count << endl;
     cout << left << setw(25) << "   Number of comparisons:" << right << setw(10) << linearResultUnsort.comparisons << endl;
     cout << left << setw(25) << "   Execution Time:" << right << setw(10) << fixed << setprecision(3) << linearResultUnsort.timeMicroseconds << " microseconds" << endl;
-    cout << left << setw(25) << "   Memory usage:" << right << setw(10) << linearResultSort.memoryBytes << " bytes" << endl;
-    cout << endl;
-
-    cout << " Linear Search (Sorted): " << endl;
-    cout << left << setw(25) << "   Records:" << right << setw(10) << linearResultSort.count << endl;
-    cout << left << setw(25) << "   Number of comparisons:" << right << setw(10) << linearResultSort.comparisons << endl;
-    cout << left << setw(25) << "   Execution Time:" << right << setw(10) << fixed << setprecision(3) << linearResultSort.timeMicroseconds << " microseconds" << endl;
-    cout << left << setw(25) << "   Memory usage:" << right << setw(10) << linearResultSort.memoryBytes << " bytes" << endl;
+    cout << left << setw(25) << "   Memory usage:" << right << setw(10) << linearResultUnsort.memoryBytes << " bytes" << endl;
     cout << endl;
 
     cout << " Binary Search (Sorted):" << endl;
@@ -425,11 +416,11 @@ void printSearchAttributeResult(const string title, const AttributeResult &linea
     cout << left << setw(25) << "   Memory usage:" << right << setw(10) << binaryResult.memoryBytes << " bytes" << endl;
     cout << endl;
 
-    cout << "======================================================" << endl;
+    cout << "===========================================================================" << endl;
 }
 void printSortingAttributeResult(const string title, const AttributeResult &bubbleResult, const AttributeResult &mergeResult, const AttributeResult &quickResult)
 {
-    cout << "\n ==================" << title << "================== " << endl;
+    cout << "\n ================== " << title << " [Array] ================== " << endl;
     cout << endl;
 
     cout << " Bubble Sort: " << endl;
@@ -450,17 +441,14 @@ void printSortingAttributeResult(const string title, const AttributeResult &bubb
     cout << left << setw(25) << "   Memory usage:" << right << setw(10) << quickResult.memoryBytes << " bytes" << endl;
     cout << endl;
 
-    cout << "======================================================" << endl;
+    cout << "===========================================================================" << endl;
 }
-void SortingSelect(Resident *temp, int size, int sortField, string title)
+void SortingSelect(Resident *bubbleTemp, Resident *mergeTemp, Resident *quickTemp, int size, int sortField, string title)
 {
-
-    AttributeResult bubbleResult = BubbleResult(temp, size, sortField);
-    AttributeResult mergeResult = MergeResult(temp, 0, size - 1, sortField);
-    AttributeResult quickResult = QuickResult(temp, 0, size - 1, sortField);
+    AttributeResult bubbleResult = BubbleResult(bubbleTemp, size, sortField);
+    AttributeResult mergeResult = MergeResult(mergeTemp, 0, size - 1, sortField);
+    AttributeResult quickResult = QuickResult(quickTemp, 0, size - 1, sortField);
 
     printSortingAttributeResult(title, bubbleResult, mergeResult, quickResult);
-
-    bubbleSort(temp, size, sortField);
-    printSortResult(bubbleResult, temp);
+    printSortResult(bubbleResult, bubbleTemp);
 }

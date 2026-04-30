@@ -1,7 +1,7 @@
 ﻿#include "../../Header/Resident.h"
 
 // unsort searching algorithm -- linear
-AttributeResult unsortLinearSearchByAge(Resident *array, int size, int minAge, int maxAge)
+AttributeResult linearSearchByAge(Resident *array, int size, int minAge, int maxAge)
 {
 	AttributeResult result;
 
@@ -44,7 +44,7 @@ AttributeResult unsortLinearSearchByAge(Resident *array, int size, int minAge, i
 	return result;
 }
 
-AttributeResult unsortLinearSearchByMode(Resident *array, int size, string mode)
+AttributeResult linearSearchByMode(Resident *array, int size, string mode)
 {
 	AttributeResult result;
 
@@ -87,7 +87,7 @@ AttributeResult unsortLinearSearchByMode(Resident *array, int size, string mode)
 	return result;
 }
 
-AttributeResult unsortLinearSearchByDistance(Resident *array, int size, double threshold, bool greaterThan)
+AttributeResult linearSearchByDistance(Resident *array, int size, double threshold, bool greaterThan)
 {
 	AttributeResult result;
 
@@ -140,133 +140,6 @@ AttributeResult unsortLinearSearchByDistance(Resident *array, int size, double t
 
 	auto end = high_resolution_clock::now();
 	result.timeMicroseconds = duration_cast<microseconds>(end - start).count();
-
-	return result;
-}
-
-// sorted searching algorithm -- linear
-AttributeResult sortedLinearSearchByAge(Resident *array, int size, int minAge, int maxAge)
-{
-	AttributeResult result;
-
-	auto start = high_resolution_clock::now();
-
-	int finalCount = 0;
-	for (int i = 0; i < size; i++)
-	{
-
-		if (array[i].Age > maxAge)
-		{
-			break;
-		}
-
-		result.comparisons++;
-
-		if (array[i].Age >= minAge && array[i].Age <= maxAge)
-		{
-			finalCount++;
-		}
-	}
-	if (finalCount == 0)
-	{
-		auto end = high_resolution_clock::now();
-		result.timeMicroseconds = duration_cast<microseconds>(end - start).count();
-		result.memoryBytes = sizeof(Resident) * size;
-		return result;
-	}
-
-	// store into AttributeResult
-	result.count = finalCount;
-	result.indices = new int[result.count];
-	result.memoryBytes = sizeof(Resident) * size + sizeof(int) * result.count;
-
-	int index = 0;
-	for (int i = 0; i < size; i++)
-	{
-		if (array[i].Age > maxAge)
-		{
-			break;
-		}
-
-		if (array[i].Age >= minAge && array[i].Age <= maxAge)
-		{
-			result.indices[index++] = i;
-		}
-	}
-	auto end = high_resolution_clock::now();
-	result.timeMicroseconds = duration_cast<microseconds>(end - start).count();
-
-	return result;
-}
-
-// Function for linear search based on selected transport mode (Sorted Array)
-AttributeResult sortedLinearSearchByMode(Resident *array, int size, string mode)
-{
-	// Declare result object
-	AttributeResult result;
-
-	// Start timer
-	auto start = high_resolution_clock::now();
-
-	// Get final count for storage size
-	int finalCount = 0;
-	for (int i = 0; i < size; i++)
-	{
-		// If the current value exceeds the selected transport, end loop
-		if (array[i].ModeOfTransport > mode)
-		{
-			break;
-		}
-
-		// Increment number of comparisons performed
-		result.comparisons++;
-
-		// Increment final count if the selected mode matches current value
-		if (array[i].ModeOfTransport == mode)
-		{
-			finalCount++;
-		}
-	}
-
-	// If final count is 0, that means there is no record
-	if (finalCount == 0)
-	{
-		// End timer
-		auto end = high_resolution_clock::now();
-
-		// Get duration
-		result.timeMicroseconds = duration_cast<microseconds>(end - start).count();
-
-		// Identify bytes used
-		result.memoryBytes = sizeof(Resident) * size + sizeof(AttributeResult) + sizeof(finalCount);
-
-		return result; // Return result object
-	}
-
-	// store into AttributeResult
-	result.count = finalCount;
-
-	// Create container to store result
-	result.indices = new int[result.count];
-
-	int index = 0;
-	for (int i = 0; i < size; i++)
-	{
-		if (array[i].ModeOfTransport > mode)
-		{
-			break;
-		}
-
-		if (array[i].ModeOfTransport == mode)
-		{
-			result.indices[index++] = i;
-		}
-	}
-	auto end = high_resolution_clock::now();
-	result.timeMicroseconds = duration_cast<microseconds>(end - start).count();
-
-	// Get total memory used
-	result.memoryBytes = sizeof(Resident) * size + sizeof(int) * result.count + sizeof(AttributeResult) + sizeof(finalCount) + sizeof(index) + sizeof(start) + sizeof(end) + sizeof(result.timeMicroseconds);
 
 	return result;
 }

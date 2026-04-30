@@ -1,7 +1,7 @@
-#include "../../Header/assignment.hpp"
+#include "../../Header/LinkedList.hpp"
 
 // Function to populate list with the dataset
-void PopulateList(LinkedList *list, string filePath)
+void importCSV(LinkedList *list, string filePath)
 {
     // Declare a LinkedList an file object
     ifstream file(filePath);
@@ -47,4 +47,6 @@ void PopulateList(LinkedList *list, string filePath)
         // Insert the node at the end of the list
         list->InsertAtTail(Id, ModeOfTransport, Age, AverageDayPerMonth, DailyDistance, CarbonEmissionFactor);
     };
+
+    file.close();
 }

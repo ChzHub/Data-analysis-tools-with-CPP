@@ -66,7 +66,9 @@ void bubbleSort(Resident *array, int size, int sortField)
 		{
 			if (compare(array[j], array[j + 1], sortField) > 0)
 			{
-				swap(array[j], array[j + 1]);
+				Resident temp = array[j];
+				array[j] = array[j + 1];
+				array[j + 1] = temp;
 				isSwapped = true;
 			}
 		}
@@ -202,10 +204,14 @@ int partition(Resident *array, int low, int high, int sortField)
 		if (compare(array[j], pivot, sortField) <= 0)
 		{
 			i++;
-			swap(array[i], array[j]);
+			Resident temp = array[i];
+			array[i] = array[j];
+			array[j] = temp;
 		}
 	}
-	swap(array[i + 1], array[high]);
+	Resident temp = array[i + 1];
+	array[i + 1] = array[high];
+	array[high] = temp;
 	return i + 1;
 }
 void quickSort(Resident *array, int low, int high, int sortField)

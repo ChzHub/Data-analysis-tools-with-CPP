@@ -26,7 +26,7 @@ void printTest(ResidentNode *head, string algorithm, string field, int size)
 int main()
 {
     LinkedList list;
-    list.PopulateList(&list, "Data/dataset1-cityA.csv");
+    list.importCSV(&list, "Data/dataset1-cityA.csv");
     ResidentNode *head = list.head;
     printTest(head, "MERGE", "AGE", list.getSize());
     return 0;
