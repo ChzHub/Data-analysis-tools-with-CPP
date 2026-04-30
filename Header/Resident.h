@@ -135,7 +135,7 @@ AttributeResult QuickResult(Resident array[], int left, int right, int sortField
 
 void runSortingExperiments(Resident data[], int size);
 void printSortResult(const AttributeResult &result, Resident array[]);
-void SortingSelect(Resident *temp, int size, int sortField, string title);
+void SortingSelect(Resident *bubbleTemp, Resident *mergeTemp, Resident *quickTemp, int size, int sortField, string title);
 
 AttributeResult linearSearchByAge(Resident *array, int size, int minAge, int maxAge);
 AttributeResult linearSearchByMode(Resident *array, int size, string mode);

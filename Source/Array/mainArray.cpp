@@ -156,7 +156,7 @@ void runSearchExperiments(Resident data[], int size)
     bool continueSearch = true;
     while (continueSearch)
     {
-        cout << "\n========================================" << endl;
+        cout << "\n=========================================================" << endl;
         cout << "Search Menu:" << endl;
         cout << "1. Search by age range" << endl;
         cout << "2. Search by mode of transportation" << endl;
@@ -206,7 +206,9 @@ void runSortingExperiments(Resident data[], int size)
     cout << "Size of each record: " << sizeof(Resident) << " byte" << endl;
     cout << "Total memory usage: " << (sizeof(Resident) * size) / 1024.0 << " KB" << endl;
 
-    Resident *temp = copyArray(data, size);
+    Resident *bubbleTemp = copyArray(data, size);
+    Resident *mergeTemp = copyArray(data, size);
+    Resident *quickTemp = copyArray(data, size);
 
     bool continueSort = true;
     while (continueSort)
@@ -225,13 +227,13 @@ void runSortingExperiments(Resident data[], int size)
         switch (searchNum)
         {
         case 1:
-            SortingSelect(temp, size, 1, "Experiment 1: Sorting by age");
+            SortingSelect(bubbleTemp, mergeTemp, quickTemp, size, 1, "Experiment 1: Sorting by age");
             break;
         case 2:
-            SortingSelect(temp, size, 2, "Experiment 2: Sorting by Daily Distance");
+            SortingSelect(bubbleTemp, mergeTemp, quickTemp, size, 2, "Experiment 2: Sorting by Daily Distance");
             break;
         case 3:
-            SortingSelect(temp, size, 3, "Experiment 3: Sorting by Carbon Emission Factor");
+            SortingSelect(bubbleTemp, mergeTemp, quickTemp, size, 3, "Experiment 3: Sorting by Carbon Emission Factor");
             break;
         case 4:
             cout << "Exiting search menu..." << endl;
@@ -245,8 +247,10 @@ void runSortingExperiments(Resident data[], int size)
         }
     }
 
-    // Clean up and sort the array
-    delete[] temp;
+    // Delete the temporary arrays to free memory
+    delete bubbleTemp;
+    delete mergeTemp;
+    delete quickTemp;
 }
 
 int main()
@@ -335,7 +339,7 @@ int main()
         bool continueMain = true;
         while (continueMain)
         {
-            cout << "\n========================================" << endl;
+            cout << "\n=========================================================" << endl;
             cout << "Main Menu:" << endl;
             cout << "1. Age Group Categorisation" << endl;
             cout << "2. Carbon Emission Analysis" << endl;
@@ -395,7 +399,7 @@ int main()
 
 void printSearchAttributeResult(const string title, const AttributeResult &linearResultUnsort, const AttributeResult &binaryResult)
 {
-    cout << "\n ==================" << title << "================== " << endl;
+    cout << "\n ================== " << title << " [Array] ================== " << endl;
     cout << endl;
 
     cout << " Linear Search (Unsorted): " << endl;
@@ -412,11 +416,11 @@ void printSearchAttributeResult(const string title, const AttributeResult &linea
     cout << left << setw(25) << "   Memory usage:" << right << setw(10) << binaryResult.memoryBytes << " bytes" << endl;
     cout << endl;
 
-    cout << "======================================================" << endl;
+    cout << "===========================================================================" << endl;
 }
 void printSortingAttributeResult(const string title, const AttributeResult &bubbleResult, const AttributeResult &mergeResult, const AttributeResult &quickResult)
 {
-    cout << "\n ==================" << title << "================== " << endl;
+    cout << "\n ================== " << title << " [Array] ================== " << endl;
     cout << endl;
 
     cout << " Bubble Sort: " << endl;
@@ -437,17 +441,14 @@ void printSortingAttributeResult(const string title, const AttributeResult &bubb
     cout << left << setw(25) << "   Memory usage:" << right << setw(10) << quickResult.memoryBytes << " bytes" << endl;
     cout << endl;
 
-    cout << "======================================================" << endl;
+    cout << "===========================================================================" << endl;
 }
-void SortingSelect(Resident *temp, int size, int sortField, string title)
+void SortingSelect(Resident *bubbleTemp, Resident *mergeTemp, Resident *quickTemp, int size, int sortField, string title)
 {
-
-    AttributeResult bubbleResult = BubbleResult(temp, size, sortField);
-    AttributeResult mergeResult = MergeResult(temp, 0, size - 1, sortField);
-    AttributeResult quickResult = QuickResult(temp, 0, size - 1, sortField);
+    AttributeResult bubbleResult = BubbleResult(bubbleTemp, size, sortField);
+    AttributeResult mergeResult = MergeResult(mergeTemp, 0, size - 1, sortField);
+    AttributeResult quickResult = QuickResult(quickTemp, 0, size - 1, sortField);
 
     printSortingAttributeResult(title, bubbleResult, mergeResult, quickResult);
-
-    bubbleSort(temp, size, sortField);
-    printSortResult(bubbleResult, temp);
+    printSortResult(bubbleResult, bubbleTemp);
 }
