@@ -49,20 +49,11 @@ public:
 
     bool getCondition(ResidentNode *, ResidentNode *, int);
 
-    // Function to sort the linked list using Bubble Sort algorithm
-    void BubbleSort(int, int *, size_t *);
-
-    void BubbleSort(ResidentNode *);
-
     void DeleteFirst();
-
-    ResidentNode *merge(ResidentNode *, ResidentNode *);
-
-    ResidentNode *mergeSort(ResidentNode *);
 
     void importCSV(LinkedList *, string);
 
-    LinkedList *clone();
+    void clone(LinkedList& target);
 };
 
 //======================================     Analysis Utility Functions for Linked List    =====================================================
@@ -79,19 +70,5 @@ double totalCarbonEmission(LinkedList *);
 double averageCarbonEmission(LinkedList *);
 
 void printAgeGroupDetails(LinkedList *, string);
-
-//======================================     Sorting Algorithm for Linked List    =====================================================
-
-void bubbleSort(ResidentNode *);
-
-ResidentNode *mergeSort(ResidentNode *);
-
-ResidentNode *merge(ResidentNode *, ResidentNode *);
-
-//======================================     Searching Algorithm for Linked List    =====================================================
-
-ResidentNode *linear(ResidentNode *, int);
-
-ResidentNode *interpolation(ResidentNode *, int);
 
 #endif // End of file
