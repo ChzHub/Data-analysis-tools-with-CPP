@@ -1,32 +1,118 @@
-#include "../../Header/LinkedList.hpp"
+#define _CRT_SECURE_NO_WARNINGS
+#include "../Header/LinkedList.hpp"
 
-// Return city label based on CSV dataset name
+void printEmissionRow(const string &mode, int count, double totalEmission)
+{
+    double avg = (count == 0) ? 0 : (totalEmission / count);
+
+    cout << left << setw(20) << mode
+         << setw(10) << count
+         << setw(25) << totalEmission
+         << avg << "\n";
+}
+
+bool loadFromCSV(LinkedList &list, const string &filename)
+{
+    ifstream file(filename);
+
+    if (!file.is_open())
+    {
+        cerr << "Error: Unable to open file " << filename << endl;
+        return false;
+    }
+
+    string line;
+    getline(file, line);
+
+    while (getline(file, line))
+    {
+        if (line.empty())
+            continue;
+
+        stringstream ss(line);
+        string token;
+        string id, mode;
+        int age = 0;
+        int days = 0;
+        double dist = 0;
+        double factor = 0;
+
+        getline(ss, id, ',');
+
+        getline(ss, token, ',');
+        age = stoi(token);
+
+        getline(ss, mode, ',');
+
+        getline(ss, token, ',');
+        dist = stod(token);
+
+        getline(ss, token, ',');
+        factor = stod(token);
+
+        getline(ss, token, ',');
+        days = stoi(token);
+
+        list.InsertAtTail(id, mode, age, days, dist, factor);
+    }
+
+    file.close();
+
+    cout << "Successfully loaded " << filename
+         << " (" << list.getSize() << " records)" << endl;
+
+    return true;
+}
+
 string getCityLabel(const string &filename)
 {
     if (filename.find("cityA") != string::npos)
         return "City A (Metropolitan City)";
+
     if (filename.find("cityB") != string::npos)
         return "City B (University Town)";
+
     if (filename.find("cityC") != string::npos)
         return "City C (Suburban/Rural Area)";
+
     return filename;
 }
 
-// Perform carbon emission analysis for a specified age group (directly traverse the public head member of LinkedList)
 void analyzeEmissions(LinkedList &list, int minAge, int maxAge, const string &groupName)
 {
-    int bicycleCount = 0, walkingCount = 0, schoolBusCount = 0, carpoolCount = 0, carCount = 0, busCount = 0;
-    double bicycleEmission = 0, walkingEmission = 0, schoolBusEmission = 0, carpoolEmission = 0, carEmission = 0, busEmission = 0;
+    int bicycleCount = 0;
+    int walkingCount = 0;
+    int schoolBusCount = 0;
+    int carpoolCount = 0;
+    int carCount = 0;
+    int busCount = 0;
+
+    double bicycleEmission = 0;
+    double walkingEmission = 0;
+    double schoolBusEmission = 0;
+    double carpoolEmission = 0;
+    double carEmission = 0;
+    double busEmission = 0;
+
     int totalResidents = 0;
     double totalEmissionAgeGroup = 0;
 
-    ResidentNode *temp = list.head; // Directly access public head
+    string mostUsedMode = "None";
+    int maxCount = 0;
+
+    ResidentNode *temp = list.head;
+
     while (temp != nullptr)
     {
         if (temp->Age >= minAge && temp->Age <= maxAge)
         {
             totalResidents++;
-            double emission = temp->DailyDistance * temp->CarbonEmissionFactor * temp->AverageDayPerMonth;
+
+            double emission =
+                temp->DailyDistance *
+                temp->CarbonEmissionFactor *
+                temp->AverageDayPerMonth;
+
             totalEmissionAgeGroup += emission;
 
             if (temp->ModeOfTransport == "Bicycle")
@@ -60,68 +146,105 @@ void analyzeEmissions(LinkedList &list, int minAge, int maxAge, const string &gr
                 busEmission += emission;
             }
         }
+
         temp = temp->next;
     }
 
-    // Output table
+    if (bicycleCount > maxCount)
+    {
+        maxCount = bicycleCount;
+        mostUsedMode = "Bicycle";
+    }
+
+    if (walkingCount > maxCount)
+    {
+        maxCount = walkingCount;
+        mostUsedMode = "Walking";
+    }
+
+    if (schoolBusCount > maxCount)
+    {
+        maxCount = schoolBusCount;
+        mostUsedMode = "School Bus";
+    }
+
+    if (carpoolCount > maxCount)
+    {
+        maxCount = carpoolCount;
+        mostUsedMode = "Carpool";
+    }
+
+    if (carCount > maxCount)
+    {
+        maxCount = carCount;
+        mostUsedMode = "Car";
+    }
+
+    if (busCount > maxCount)
+    {
+        maxCount = busCount;
+        mostUsedMode = "Bus";
+    }
+
     cout << "----------------------------------------------------------------------\n";
-    cout << "Age Group: " << groupName << "\n";
+    cout << "================= Age Group: " << groupName << " =====================\n";
     cout << "----------------------------------------------------------------------\n";
+
     cout << left << setw(20) << "Mode of Transport"
          << setw(10) << "Count"
          << setw(25) << "Total Emission (kg CO2)"
-         << "Average per ResidentNode\n";
-    cout << "----------------------------------------------------------------------\n";
+         << "Average per Resident\n";
 
-    auto printRow = [](const string &mode, int count, double totalEmission)
-    {
-        double avg = (count == 0) ? 0 : (totalEmission / count);
-        cout << left << setw(20) << mode
-             << setw(10) << count
-             << setw(25) << totalEmission
-             << avg << "\n";
-    };
+    cout << "----------------------------------------------------------------------\n";
 
     if (bicycleCount > 0)
-        printRow("Bicycle", bicycleCount, bicycleEmission);
-    if (walkingCount > 0)
-        printRow("Walking", walkingCount, walkingEmission);
-    if (schoolBusCount > 0)
-        printRow("School Bus", schoolBusCount, schoolBusEmission);
-    if (carpoolCount > 0)
-        printRow("Carpool", carpoolCount, carpoolEmission);
-    if (carCount > 0)
-        printRow("Car", carCount, carEmission);
-    if (busCount > 0)
-        printRow("Bus", busCount, busEmission);
+        printEmissionRow("Bicycle", bicycleCount, bicycleEmission);
 
-    cout << "----------------------------------------------------------------------\n";
-    cout << "Total Emission for Age Group: " << totalEmissionAgeGroup << " kg CO2\n";
-    cout << "Total Residents in this age group: " << totalResidents << "\n";
-    cout << "----------------------------------------------------------------------\n\n";
+    if (walkingCount > 0)
+        printEmissionRow("Walking", walkingCount, walkingEmission);
+
+    if (schoolBusCount > 0)
+        printEmissionRow("School Bus", schoolBusCount, schoolBusEmission);
+
+    if (carpoolCount > 0)
+        printEmissionRow("Carpool", carpoolCount, carpoolEmission);
+
+    if (carCount > 0)
+        printEmissionRow("Car", carCount, carEmission);
+
+    if (busCount > 0)
+        printEmissionRow("Bus", busCount, busEmission);
+
+    cout << "--------------------------------------------------------------------\n";
+    cout << "Total Emission for Age Group: "
+         << totalEmissionAgeGroup << " kg CO2\n";
+
+    cout << "Total Residents in this age group: "
+         << totalResidents << "\n";
+
+    cout << "Most Preferred Mode: "
+         << mostUsedMode << " (" << maxCount << " residents)\n";
+
+    cout << "Average Emission per Resident: "
+         << (totalResidents > 0 ? totalEmissionAgeGroup / totalResidents : 0)
+         << " kg CO2\n";
+
+    cout << "--------------------------------------------------------------------\n\n";
 }
 
-int main()
+void performCarbonAnalysis(LinkedList &list, const string &cityLabel)
 {
-    string files[] = {
-        "../Data/dataset1-cityA.csv",
-        "../Data/dataset2-cityB.csv",
-        "../Data/dataset3-cityC.csv"};
-
-    for (const string &file : files)
+    if (list.head == nullptr)
     {
-        LinkedList dataset; // Create a new linked list object for each city
-        importCSV(&dataset, file);
-
-        cout << "\n=============== " << getCityLabel(file) << " ===============\n\n";
-
-        // Analyze all age groups
-        analyzeEmissions(dataset, 6, 17, "6-17 (Children & Teenagers)");
-        analyzeEmissions(dataset, 18, 25, "18-25 (University Students / Young Adults)");
-        analyzeEmissions(dataset, 26, 45, "26-45 (Working Adults - Early Career)");
-        analyzeEmissions(dataset, 46, 60, "46-60 (Working Adults - Late Career)");
-        analyzeEmissions(dataset, 61, 100, "61-100 (Senior Citizens / Retirees)");
+        cout << "No data loaded. Please select a dataset first.\n";
+        return;
     }
 
-    return 0;
+    cout << "\n=============== " << cityLabel << " ===============\n\n";
+
+    analyzeEmissions(list, 6, 17, "6-17 (Children & Teenagers)");
+    analyzeEmissions(list, 18, 25, "18-25 (University Students / Young Adults)");
+    analyzeEmissions(list, 26, 45, "26-45 (Working Adults - Early Career)");
+    analyzeEmissions(list, 46, 60, "46-60 (Working Adults - Late Career)");
+    analyzeEmissions(list, 61, 100, "61-100 (Senior Citizens / Retirees)");
 }

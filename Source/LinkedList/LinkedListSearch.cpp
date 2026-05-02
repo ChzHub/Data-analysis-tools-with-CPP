@@ -1,55 +1,82 @@
-#include "../../Header/LinkedListSearch.hpp"
+#include "LinkedListSearch.hpp"
 
-ResidentNode *searchAgeGroup(ResidentNode *head, int minAge, int maxAge, int &comparisons, int &recordsFound)
+// Search residents within an age range
+LinkedList searchAgeGroup(ResidentNode* head, int minAge, int maxAge, int& comparisons)
 {
-    ResidentNode *curr = head;
-    comparisons = 0;
-    recordsFound = 0;
+    LinkedList match; 
+    ResidentNode* curr = head;
+    comparisons = 0;  
 
     while (curr != NULL)
     {
         comparisons++;
+
+        // Check if age is within range
         if (curr->Age >= minAge && curr->Age <= maxAge)
         {
-            recordsFound++;
+            match.InsertAtTail(curr->Id, 
+                               curr->ModeOfTransport, 
+                               curr->Age, 
+                               curr->AverageDayPerMonth, 
+                               curr->DailyDistance, 
+                               curr->CarbonEmissionFactor);
         }
         curr = curr->next;
     }
-    return NULL;
+    return match;
 }
 
-ResidentNode *searchTransport(ResidentNode *head, string mode, int &comparisons, int &recordsFound)
+// Search by exact transport mode
+LinkedList searchTransport(ResidentNode* head, string mode, int& comparisons)
 {
-    ResidentNode *curr = head;
-    comparisons = 0;
-    recordsFound = 0;
+    LinkedList match; 
+    ResidentNode* curr = head;
+    comparisons = 0;  
 
     while (curr != NULL)
     {
         comparisons++;
+
+        // Match transport type
         if (curr->ModeOfTransport == mode)
         {
-            recordsFound++;
+            match.InsertAtTail(curr->Id,
+                               curr->ModeOfTransport,
+                               curr->Age,
+                               curr->AverageDayPerMonth,
+                               curr->DailyDistance,
+                               curr->CarbonEmissionFactor);
         }
         curr = curr->next;
     }
-    return NULL;
+    return match;
 }
 
-ResidentNode *searchDistanceAbove(ResidentNode *head, double threshold, int &comparisons, int &recordsFound)
+// Search by distance threshold
+LinkedList searchDistance(ResidentNode* head, double threshold, int condition, int& comparisons)
 {
-    ResidentNode *curr = head;
+    LinkedList match;
+    ResidentNode* curr = head;
     comparisons = 0;
-    recordsFound = 0;
 
     while (curr != NULL)
     {
         comparisons++;
-        if (curr->DailyDistance > threshold)
+
+        // Condition 1: greater than threshold, Condition 2: less than
+        if ((condition == 1 && curr->DailyDistance > threshold) ||
+            (condition == 2 && curr->DailyDistance < threshold))
         {
-            recordsFound++;
+            match.InsertAtTail(curr->Id,
+                               curr->ModeOfTransport,
+                               curr->Age,
+                               curr->AverageDayPerMonth,
+                               curr->DailyDistance,
+                               curr->CarbonEmissionFactor);
         }
+
         curr = curr->next;
     }
-    return NULL;
+
+    return match;
 }

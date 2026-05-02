@@ -177,8 +177,29 @@ void operationMenuSelection(LinkedList *myList, int option)
     ageGroupOperation(myList);
     break;
 
-  case 3: // Carbon Analysis here
-    break;
+  case 3: {
+      string files[] = {
+          "Data/dataset1-cityA.csv",
+          "Data/dataset2-cityB.csv",
+          "Data/dataset3-cityC.csv"
+      };
+      for (const string& file : files) {
+          LinkedList dataset;
+          if (!loadFromCSV(dataset, file)) {
+              continue;
+          }
+          cout << "\n=============== " << getCityLabel(file) << " ===============\n\n";
+          analyzeEmissions(dataset, 6, 17, "6-17 (Children & Teenagers)");
+          analyzeEmissions(dataset, 18, 25, "18-25 (University Students / Young Adults)");
+          analyzeEmissions(dataset, 26, 45, "26-45 (Working Adults - Early Career)");
+          analyzeEmissions(dataset, 46, 60, "46-60 (Working Adults - Late Career)");
+          analyzeEmissions(dataset, 61, 100, "61-100 (Senior Citizens / Retirees)");
+      }
+      break;
+  }// Carbon Analysis here
+  
+
+
   case 4:
     cout << "Please select which data to be sorted: " << endl;
     cout << "1. Age" << endl

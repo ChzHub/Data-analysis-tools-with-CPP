@@ -1,4 +1,9 @@
-#include "../../Header/LinkedList.hpp"
+#include "LinkedList.hpp"
+#include "LinkedListSort.hpp"
+#include "LinkedListSearch.hpp"
+#include "LinkedListSortDisplay.hpp"
+#include "LinkedListSearchDisplay.hpp"
+
 
 void checkInput(int *option);
 
@@ -100,10 +105,38 @@ int main()
                 // Waiting for chen hong zi
                 break;
             case 3:
-                // Sort experiment
+                    int choice;
+
+                do {
+                    choice = getSortChoice();
+
+                    switch (choice)
+                    {
+                    case 1:
+                        runSortResults(*myList, "AGE");
+                        break;
+
+                    case 2:
+                        runSortResults(*myList, "DISTANCE");
+                        break;
+
+                    case 3:
+                        runSortResults(*myList, "CARBON");
+                        break;
+
+                    case 4:
+                        cout << "Exiting sort menu...\n";
+                        break;
+
+                    default:
+                        cout << "Invalid choice!\n";
+                    }
+
+                } while (choice != 4);
+
                 break;
             case 4:
-                // Search experiment
+                    runSearch(*myList);
                 break;
             case 5:
                 cout << "Exiting search menu..." << endl;
