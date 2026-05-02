@@ -10,16 +10,31 @@ using namespace std;
 int getSortChoice()
 {
     int choice;
-    cout << "========================================\n";
-    cout << "Sort Menu:\n";
-    cout << "1. Sort by age\n";
-    cout << "2. Sort by daily distance\n";
-    cout << "3. Sort by carbon emission factor\n";
-    cout << "4. Exit\n";
-    cout << "Enter your choice: ";
-    cin >> choice;
-    return choice;
+    while (true) {
+        cout << "========================================\n";
+        cout << "Sort Menu:\n";
+        cout << "1. Sort by age\n";
+        cout << "2. Sort by daily distance\n";
+        cout << "3. Sort by carbon emission factor\n";
+        cout << "4. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+    
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "Invalid input. Please enter a number.\n\n";
+            continue;
+        }
+
+        if (choice < 1 || choice > 4) {
+            cout << "Invalid choice. Please select between 1 and 4.\n\n";
+            continue;
+        }
+        return choice;
+    }
 }
+
 
 // Print performance results of sorting algorithms
 void printSortResults(string algorithm, int comparisons, long long timeTaken, long long memory)
