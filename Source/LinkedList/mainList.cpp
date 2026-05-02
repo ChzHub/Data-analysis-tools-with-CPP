@@ -9,13 +9,14 @@ void checkInput(int *option);
 int main()
 {
     bool isintegratData = false;
-    string filePath, title;
-    LinkedList *myList = new LinkedList();
     int option;
 
     bool continueData = true;
     while (continueData)
     {
+        string filePath, title;
+        LinkedList *myList = new LinkedList();
+
         cout << "\nPlease enter the CSV file option: \n";
         cout << " 1. City A\n";
         cout << " 2. City B\n";

@@ -9,7 +9,7 @@ using namespace std;
 
 int getSearchChoice();
 void getSearchCriteria(int choice, int &minAge, int &maxAge, string &mode, double &threshold, int &condition);
-void printSearchResults(string title, int records, int comparisons, long long timeTaken, long long memory);
+void printSearchResults(string title, int records, int comparisons, long double timeTaken, long long memory);
 void printSearchTable(LinkedList &list, string label);
 void runSearchResult(LinkedList &list, int choice);
 

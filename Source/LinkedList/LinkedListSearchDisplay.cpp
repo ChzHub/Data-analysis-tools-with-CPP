@@ -26,7 +26,7 @@ int getSearchChoice()
 }
 
 // Print search performance results
-void printSearchResults(string title, int records, int comparisons, long long timeTaken, long long memory)
+void printSearchResults(string title, int records, int comparisons, long double timeTaken, long long memory)
 {
     cout << title << ": " << endl;
     cout << left << setw(25) << "   Records:" << right << setw(10) << records << endl;
@@ -175,7 +175,7 @@ void runSearchResult(LinkedList &list, int choice)
         cout << "Searching for ages between " << minAge << " and " << maxAge << "..." << endl
              << endl;
 
-        cout << " ==================Experiment 1: Search by Age Group==================" << endl
+        cout << "\n ================== Experiment 1: Search by Age Group [Linked List] ================== " << endl
              << endl;
 
         // Search unsorted list
@@ -211,7 +211,7 @@ void runSearchResult(LinkedList &list, int choice)
         cout << "Searching for transport mode: " << mode << "..." << endl
              << endl;
 
-        cout << " ==================Experiment 1: Search by Mode Of Transportation==================" << endl
+        cout << "\n ================== Experiment 2: Search by Mode of Transportation [Linked List] ================== " << endl
              << endl;
 
         // Search unsorted list
@@ -249,7 +249,7 @@ void runSearchResult(LinkedList &list, int choice)
         else
             cout << "Searching for distances less than " << threshold << " km...\n";
 
-        cout << " ==================Experiment 1: Search by Distance Threshold==================" << endl
+        cout << "\n ================== Experiment 3: Search by Distance Threshold [Linked List] ================== " << endl
              << endl;
 
         // Search unsorted list

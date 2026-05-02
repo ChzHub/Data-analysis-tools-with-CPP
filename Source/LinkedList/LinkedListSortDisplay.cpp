@@ -26,7 +26,7 @@ int getSortChoice()
 }
 
 // Print performance results of sorting algorithms
-void printSortResults(string algorithm, int comparisons, long long timeTaken, long long memory)
+void printSortResults(string algorithm, int comparisons, long double timeTaken, long long memory)
 {
     cout << algorithm << ": " << endl;
     cout << left << setw(25) << "   Number of comparisons:" << right << setw(10) << comparisons << endl;
@@ -38,7 +38,7 @@ void printSortResults(string algorithm, int comparisons, long long timeTaken, lo
 // Print table sorted results
 void printSortedTable(LinkedList &list)
 {
-    cout << "======================================================" << endl;
+    cout << "===========================================================================" << endl;
     cout << left << setw(8) << "Number"
          << left << setw(8) << "ID"
          << left << setw(8) << "Age"
@@ -89,19 +89,19 @@ void runSortResults(LinkedList &list, string field)
     if (field == "AGE")
     {
         cout << endl
-             << "==================Experiment 1: Sorting by Age==================" << endl
+             << "\n ================== Experiment 1: Sorting by Age [Linked List] ================== " << endl
              << endl;
     }
     else if (field == "DISTANCE")
     {
         cout << endl
-             << "==================Experiment 2: Sorting by Daily Distance==================" << endl
+             << "\n ================== Experiment 2: Sorting by Daily Distance [Linked List] ================== " << endl
              << endl;
     }
     else if (field == "CARBON")
     {
         cout << endl
-             << "==================Experiment 3: Sorting by Carbon Emission Factor==================" << endl
+             << "\n ================== Experiment 3: Sorting by Carbon Emission Factor [Linked List] ================== " << endl
              << endl;
     }
 
