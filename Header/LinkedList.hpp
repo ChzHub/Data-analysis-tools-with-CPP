@@ -47,13 +47,11 @@ public:
     // Find the size
     int getSize();
 
-    bool getCondition(ResidentNode *, ResidentNode *, int);
-
     void DeleteFirst();
 
     void importCSV(LinkedList *, string);
 
-    void clone(LinkedList& target);
+    void clone(LinkedList &target);
 };
 
 //======================================     Analysis Utility Functions for Linked List    =====================================================

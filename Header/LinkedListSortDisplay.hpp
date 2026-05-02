@@ -6,6 +6,6 @@
 
 int getSortChoice();
 void printSortResults(std::string algorithm, int comparisons, long long timeTaken, long long memory);
-void runSortResults(LinkedList& list, std::string field);
+void runSortResults(LinkedList &list, std::string field);
 
 #endif

@@ -7,11 +7,11 @@
 
 using std::string;
 
-bool compare(ResidentNode* a, ResidentNode* b, string field);
+bool compare(ResidentNode *a, ResidentNode *b, string field);
 
-ResidentNode* bubbleSort(ResidentNode* head, string field, int& comparisons);
-ResidentNode* mergeSort(ResidentNode* head, string field, int& comparisons);
-ResidentNode* merge(ResidentNode* left, ResidentNode* right, string field, int& comparisons);
-ResidentNode* quickSort(ResidentNode* head, string field, int& comparisons);
+ResidentNode *bubbleSort(ResidentNode *head, string field, int &comparisons);
+ResidentNode *mergeSort(ResidentNode *head, string field, int &comparisons);
+ResidentNode *merge(ResidentNode *left, ResidentNode *right, string field, int &comparisons);
+ResidentNode *quickSort(ResidentNode *head, string field, int &comparisons);
 
 #endif

@@ -1,11 +1,11 @@
-#include "LinkedListSearch.hpp"
+#include "../../Header/LinkedListSearch.hpp"
 
 // Search residents within an age range
-LinkedList searchAgeGroup(ResidentNode* head, int minAge, int maxAge, int& comparisons)
+LinkedList searchAgeGroup(ResidentNode *head, int minAge, int maxAge, int &comparisons)
 {
-    LinkedList match; 
-    ResidentNode* curr = head;
-    comparisons = 0;  
+    LinkedList match;
+    ResidentNode *curr = head;
+    comparisons = 0;
 
     while (curr != NULL)
     {
@@ -14,11 +14,11 @@ LinkedList searchAgeGroup(ResidentNode* head, int minAge, int maxAge, int& compa
         // Check if age is within range
         if (curr->Age >= minAge && curr->Age <= maxAge)
         {
-            match.InsertAtTail(curr->Id, 
-                               curr->ModeOfTransport, 
-                               curr->Age, 
-                               curr->AverageDayPerMonth, 
-                               curr->DailyDistance, 
+            match.InsertAtTail(curr->Id,
+                               curr->ModeOfTransport,
+                               curr->Age,
+                               curr->AverageDayPerMonth,
+                               curr->DailyDistance,
                                curr->CarbonEmissionFactor);
         }
         curr = curr->next;
@@ -27,11 +27,11 @@ LinkedList searchAgeGroup(ResidentNode* head, int minAge, int maxAge, int& compa
 }
 
 // Search by exact transport mode
-LinkedList searchTransport(ResidentNode* head, string mode, int& comparisons)
+LinkedList searchTransport(ResidentNode *head, string mode, int &comparisons)
 {
-    LinkedList match; 
-    ResidentNode* curr = head;
-    comparisons = 0;  
+    LinkedList match;
+    ResidentNode *curr = head;
+    comparisons = 0;
 
     while (curr != NULL)
     {
@@ -53,10 +53,10 @@ LinkedList searchTransport(ResidentNode* head, string mode, int& comparisons)
 }
 
 // Search by distance threshold
-LinkedList searchDistance(ResidentNode* head, double threshold, int condition, int& comparisons)
+LinkedList searchDistance(ResidentNode *head, double threshold, int condition, int &comparisons)
 {
     LinkedList match;
-    ResidentNode* curr = head;
+    ResidentNode *curr = head;
     comparisons = 0;
 
     while (curr != NULL)

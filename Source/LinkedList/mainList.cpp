@@ -1,9 +1,8 @@
-#include "LinkedList.hpp"
-#include "LinkedListSort.hpp"
-#include "LinkedListSearch.hpp"
-#include "LinkedListSortDisplay.hpp"
-#include "LinkedListSearchDisplay.hpp"
-
+#include "../../Header/LinkedList.hpp"
+#include "../../Header/LinkedListSort.hpp"
+#include "../../Header/LinkedListSearch.hpp"
+#include "../../Header/LinkedListSortDisplay.hpp"
+#include "../../Header/LinkedListSearchDisplay.hpp"
 
 void checkInput(int *option);
 
@@ -105,10 +104,12 @@ int main()
                 // Waiting for chen hong zi
                 break;
             case 3:
-                    int choice;
+                int choice;
 
-                do {
+                do
+                {
                     choice = getSortChoice();
+                    checkInput(&choice);
 
                     switch (choice)
                     {
@@ -136,7 +137,36 @@ int main()
 
                 break;
             case 4:
-                    runSearch(*myList);
+
+                do
+                {
+                    choice = getSearchChoice();
+                    checkInput(&choice);
+
+                    switch (choice)
+                    {
+                    case 1:
+                        runSearchResult(*myList, choice);
+                        break;
+
+                    case 2:
+                        runSearchResult(*myList, choice);
+                        break;
+
+                    case 3:
+                        runSearchResult(*myList, choice);
+                        break;
+
+                    case 4:
+                        cout << "Exiting search menu...\n";
+                        break;
+
+                    default:
+                        cout << "Invalid choice!\n";
+                    }
+
+                } while (choice != 4);
+
                 break;
             case 5:
                 cout << "Exiting search menu..." << endl;
