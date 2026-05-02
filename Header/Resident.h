@@ -18,12 +18,6 @@ struct Resident
     string Id, ModeOfTransport;
     int Age, AverageDayPerMonth;
     double DailyDistance, CarbonEmissionFactor;
-    Resident *next;
-
-    Resident() : // Constructur
-                 Id(""), ModeOfTransport(""), Age(0), AverageDayPerMonth(0), DailyDistance(0.0), CarbonEmissionFactor(0.0), next(nullptr)
-    {
-    }
 };
 
 struct AttributeResult

@@ -10,7 +10,8 @@ using namespace std;
 int getSortChoice()
 {
     int choice;
-    while (true) {
+    while (true)
+    {
         cout << "========================================\n";
         cout << "Sort Menu:\n";
         cout << "1. Sort by age\n";
@@ -19,22 +20,10 @@ int getSortChoice()
         cout << "4. Exit\n";
         cout << "Enter your choice: ";
         cin >> choice;
-    
-        if (cin.fail()) {
-            cin.clear();
-            cin.ignore(10000, '\n');
-            cout << "Invalid input. Please enter a number.\n\n";
-            continue;
-        }
 
-        if (choice < 1 || choice > 4) {
-            cout << "Invalid choice. Please select between 1 and 4.\n\n";
-            continue;
-        }
         return choice;
     }
 }
-
 
 // Print performance results of sorting algorithms
 void printSortResults(string algorithm, int comparisons, long long timeTaken, long long memory)

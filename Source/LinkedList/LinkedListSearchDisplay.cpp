@@ -185,7 +185,7 @@ void runSearchResult(LinkedList &list, int choice)
         auto end = chrono::high_resolution_clock::now();
 
         timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
-        memory = sizeof(ResidentNode) * unsorted.getSize();
+        memory = sizeof(ResidentNode) * unsorted.getSize() + 1;
 
         printSearchResults("Linear Search (Unsorted)", unsorted.getSize(), comparisons, timeTaken, memory);
 
@@ -196,7 +196,7 @@ void runSearchResult(LinkedList &list, int choice)
         end = chrono::high_resolution_clock::now();
 
         timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
-        memory = sizeof(ResidentNode) * sorted.getSize();
+        memory = sizeof(ResidentNode) * sorted.getSize() + 1;
 
         printSearchResults("Linear Search (Sorted)", sorted.getSize(), comparisons, timeTaken, memory);
 

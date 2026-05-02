@@ -69,4 +69,10 @@ double averageCarbonEmission(LinkedList *);
 
 void printAgeGroupDetails(LinkedList *, string);
 
+//========================= Carbon Emission Analysis =========================
+void printEmissionRow(const string &mode, int count, double totalEmission);
+
+void analyzeEmissions(LinkedList *list, int minAge, int maxAge, const string &groupName);
+
+void performCarbonAnalysis(LinkedList *list, const string &cityLabel);
 #endif // End of file

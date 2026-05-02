@@ -101,7 +101,7 @@ int main()
                 ageGroupCategorisation(myList, title);
                 break;
             case 2:
-                // Waiting for chen hong zi
+                performCarbonAnalysis(myList, title);
                 break;
             case 3:
                 int choice;

@@ -1,5 +1,4 @@
-#define _CRT_SECURE_NO_WARNINGS
-#include "../Header/LinkedList.hpp"
+#include "../../Header/LinkedList.hpp"
 
 void printEmissionRow(const string &mode, int count, double totalEmission)
 {
@@ -11,74 +10,7 @@ void printEmissionRow(const string &mode, int count, double totalEmission)
          << avg << "\n";
 }
 
-bool loadFromCSV(LinkedList &list, const string &filename)
-{
-    ifstream file(filename);
-
-    if (!file.is_open())
-    {
-        cerr << "Error: Unable to open file " << filename << endl;
-        return false;
-    }
-
-    string line;
-    getline(file, line);
-
-    while (getline(file, line))
-    {
-        if (line.empty())
-            continue;
-
-        stringstream ss(line);
-        string token;
-        string id, mode;
-        int age = 0;
-        int days = 0;
-        double dist = 0;
-        double factor = 0;
-
-        getline(ss, id, ',');
-
-        getline(ss, token, ',');
-        age = stoi(token);
-
-        getline(ss, mode, ',');
-
-        getline(ss, token, ',');
-        dist = stod(token);
-
-        getline(ss, token, ',');
-        factor = stod(token);
-
-        getline(ss, token, ',');
-        days = stoi(token);
-
-        list.InsertAtTail(id, mode, age, days, dist, factor);
-    }
-
-    file.close();
-
-    cout << "Successfully loaded " << filename
-         << " (" << list.getSize() << " records)" << endl;
-
-    return true;
-}
-
-string getCityLabel(const string &filename)
-{
-    if (filename.find("cityA") != string::npos)
-        return "City A (Metropolitan City)";
-
-    if (filename.find("cityB") != string::npos)
-        return "City B (University Town)";
-
-    if (filename.find("cityC") != string::npos)
-        return "City C (Suburban/Rural Area)";
-
-    return filename;
-}
-
-void analyzeEmissions(LinkedList &list, int minAge, int maxAge, const string &groupName)
+void analyzeEmissions(LinkedList *list, int minAge, int maxAge, const string &groupName)
 {
     int bicycleCount = 0;
     int walkingCount = 0;
@@ -100,7 +32,7 @@ void analyzeEmissions(LinkedList &list, int minAge, int maxAge, const string &gr
     string mostUsedMode = "None";
     int maxCount = 0;
 
-    ResidentNode *temp = list.head;
+    ResidentNode *temp = list->head;
 
     while (temp != nullptr)
     {
@@ -232,9 +164,9 @@ void analyzeEmissions(LinkedList &list, int minAge, int maxAge, const string &gr
     cout << "--------------------------------------------------------------------\n\n";
 }
 
-void performCarbonAnalysis(LinkedList &list, const string &cityLabel)
+void performCarbonAnalysis(LinkedList *list, const string &cityLabel)
 {
-    if (list.head == nullptr)
+    if (list->head == nullptr)
     {
         cout << "No data loaded. Please select a dataset first.\n";
         return;
