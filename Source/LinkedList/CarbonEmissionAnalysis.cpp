@@ -1,30 +1,22 @@
 #include "../../Header/LinkedList.hpp"
 
-void printEmissionRow(const string &mode, int count, double totalEmission)
+void printEmissionRow(const string& mode, int count, double totalEmission)
 {
     double avg = (count == 0) ? 0 : (totalEmission / count);
 
     cout << left << setw(20) << mode
-         << setw(10) << count
-         << setw(25) << totalEmission
-         << avg << "\n";
+        << setw(10) << count
+        << setw(20) << fixed << setprecision(2) << totalEmission
+        << fixed << setprecision(3) << avg << "\n";
 }
 
-void analyzeEmissions(LinkedList *list, int minAge, int maxAge, const string &groupName)
+void analyzeEmissions(LinkedList* list, int minAge, int maxAge, const string& groupName)
 {
-    int bicycleCount = 0;
-    int walkingCount = 0;
-    int schoolBusCount = 0;
-    int carpoolCount = 0;
-    int carCount = 0;
-    int busCount = 0;
+    int bicycleCount = 0, walkingCount = 0, schoolBusCount = 0;
+    int carpoolCount = 0, carCount = 0, busCount = 0;
 
-    double bicycleEmission = 0;
-    double walkingEmission = 0;
-    double schoolBusEmission = 0;
-    double carpoolEmission = 0;
-    double carEmission = 0;
-    double busEmission = 0;
+    double bicycleEmission = 0, walkingEmission = 0, schoolBusEmission = 0;
+    double carpoolEmission = 0, carEmission = 0, busEmission = 0;
 
     int totalResidents = 0;
     double totalEmissionAgeGroup = 0;
@@ -32,7 +24,7 @@ void analyzeEmissions(LinkedList *list, int minAge, int maxAge, const string &gr
     string mostUsedMode = "None";
     int maxCount = 0;
 
-    ResidentNode *temp = list->head;
+    ResidentNode* temp = list->head;
 
     while (temp != nullptr)
     {
@@ -87,47 +79,47 @@ void analyzeEmissions(LinkedList *list, int minAge, int maxAge, const string &gr
         maxCount = bicycleCount;
         mostUsedMode = "Bicycle";
     }
-
     if (walkingCount > maxCount)
     {
         maxCount = walkingCount;
         mostUsedMode = "Walking";
     }
-
     if (schoolBusCount > maxCount)
     {
         maxCount = schoolBusCount;
         mostUsedMode = "School Bus";
     }
-
     if (carpoolCount > maxCount)
     {
         maxCount = carpoolCount;
         mostUsedMode = "Carpool";
     }
-
     if (carCount > maxCount)
     {
         maxCount = carCount;
         mostUsedMode = "Car";
     }
-
     if (busCount > maxCount)
     {
         maxCount = busCount;
         mostUsedMode = "Bus";
     }
 
-    cout << "----------------------------------------------------------------------\n";
-    cout << "================= Age Group: " << groupName << " =====================\n";
-    cout << "----------------------------------------------------------------------\n";
+    cout << "\nAge Group: " << groupName << "\n";
+    cout << "------------------------------------------------------------\n";
 
     cout << left << setw(20) << "Mode of Transport"
-         << setw(10) << "Count"
-         << setw(25) << "Total Emission (kg CO2)"
-         << "Average per Resident\n";
+        << setw(10) << "Count"
+        << setw(20) << "Total Emission"
+        << "Average\n";
 
-    cout << "----------------------------------------------------------------------\n";
+    cout << "------------------------------------------------------------\n";
+
+    if (carCount > 0)
+        printEmissionRow("Car", carCount, carEmission);
+
+    if (busCount > 0)
+        printEmissionRow("Bus", busCount, busEmission);
 
     if (bicycleCount > 0)
         printEmissionRow("Bicycle", bicycleCount, bicycleEmission);
@@ -141,42 +133,42 @@ void analyzeEmissions(LinkedList *list, int minAge, int maxAge, const string &gr
     if (carpoolCount > 0)
         printEmissionRow("Carpool", carpoolCount, carpoolEmission);
 
-    if (carCount > 0)
-        printEmissionRow("Car", carCount, carEmission);
+    cout << "------------------------------------------------------------\n";
 
-    if (busCount > 0)
-        printEmissionRow("Bus", busCount, busEmission);
-
-    cout << "--------------------------------------------------------------------\n";
     cout << "Total Emission for Age Group: "
-         << totalEmissionAgeGroup << " kg CO2\n";
-
-    cout << "Total Residents in this age group: "
-         << totalResidents << "\n";
-
-    cout << "Most Preferred Mode: "
-         << mostUsedMode << " (" << maxCount << " residents)\n";
-
-    cout << "Average Emission per Resident: "
-         << (totalResidents > 0 ? totalEmissionAgeGroup / totalResidents : 0)
-         << " kg CO2\n";
-
-    cout << "--------------------------------------------------------------------\n\n";
+        << fixed << setprecision(2)
+        << totalEmissionAgeGroup << " kg CO2\n";
 }
 
-void performCarbonAnalysis(LinkedList *list, const string &cityLabel)
+void performCarbonAnalysis(LinkedList* list, const string& cityLabel)
 {
     if (list->head == nullptr)
     {
-        cout << "No data loaded. Please select a dataset first.\n";
+        cout << "No data loaded.\n";
         return;
     }
 
-    cout << "\n=============== " << cityLabel << " ===============\n\n";
+    cout << "\n========== " << cityLabel << " CARBON ANALYSIS ==========\n";
 
     analyzeEmissions(list, 6, 17, "6-17 (Children & Teenagers)");
-    analyzeEmissions(list, 18, 25, "18-25 (University Students / Young Adults)");
-    analyzeEmissions(list, 26, 45, "26-45 (Working Adults - Early Career)");
-    analyzeEmissions(list, 46, 60, "46-60 (Working Adults - Late Career)");
-    analyzeEmissions(list, 61, 100, "61-100 (Senior Citizens / Retirees)");
+    analyzeEmissions(list, 18, 25, "18-25 (Young Adults)");
+    analyzeEmissions(list, 26, 45, "26-45 (Working Adults Early)");
+    analyzeEmissions(list, 46, 60, "46-60 (Working Adults Late)");
+    analyzeEmissions(list, 61, 100, "61-100 (Senior Citizens)");
+
+    double totalDatasetEmission = 0;
+    ResidentNode* temp = list->head;
+
+    while (temp != nullptr)
+    {
+        totalDatasetEmission += temp->DailyDistance *
+            temp->CarbonEmissionFactor *
+            temp->AverageDayPerMonth;
+
+        temp = temp->next;
+    }
+
+    cout << "\nTOTAL EMISSION FOR DATASET: "
+        << fixed << setprecision(2)
+        << totalDatasetEmission << " kg CO2\n";
 }
