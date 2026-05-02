@@ -23,33 +23,23 @@ long long getSortComparison()
 	return sortComparisons;
 }
 
-// compare function
+// Predicate function to return condition on runtime based on sortField
 int compare(Resident a, Resident b, int sortField)
 {
+	// Increment number of comparisons
 	sortComparisons++;
 
+	// Switch case
 	switch (sortField)
 	{
 	case 1: // Age
-		return a.Age - b.Age;
+		return a.Age <= b.Age;
 	case 2: // daily distance
-		if (a.DailyDistance > b.DailyDistance)
-			return 1;
-		if (a.DailyDistance < b.DailyDistance)
-			return -1;
-		return 0;
+		a.DailyDistance <= b.DailyDistance;
 	case 3: // emission factor
-		if (a.CarbonEmissionFactor > b.CarbonEmissionFactor)
-			return 1;
-		if (a.CarbonEmissionFactor < b.CarbonEmissionFactor)
-			return -1;
-		return 0;
+		a.CarbonEmissionFactor <= b.CarbonEmissionFactor;
 	case 4: // mode of transport
-		if (a.ModeOfTransport > b.ModeOfTransport)
-			return 1;
-		if (a.ModeOfTransport < b.ModeOfTransport)
-			return -1;
-		return 0;
+		return a.ModeOfTransport <= b.ModeOfTransport;
 	default:
 		cout << "Invalid Sorting Field!" << endl;
 		return 0;
@@ -91,7 +81,7 @@ AttributeResult BubbleResult(Resident temp[], int size, int sortField)
 	result.comparisons = getSortComparison();
 	result.timeMicroseconds = duration_cast<microseconds>(end - start).count();
 	result.indices = nullptr;
-	result.memoryBytes = sizeof(Resident) * size;
+	result.memoryBytes = sizeof(bool) + sizeof(Resident) + sizeof(int) * 2;
 
 	return result;
 }
@@ -110,7 +100,7 @@ AttributeResult MergeResult(Resident temp[], int left, int right, int sortField)
 	result.comparisons = getSortComparison();
 	result.timeMicroseconds = duration_cast<microseconds>(end - start).count();
 	result.indices = nullptr;
-	result.memoryBytes = sizeof(Resident) * (right + 1) * 2; // Merging requires an additional array.
+	result.memoryBytes = sizeof(Resident) * (right + 1);
 
 	return result;
 }
@@ -171,6 +161,7 @@ void mergeCompare(Resident *array, int left, int mid, int right, int sortField)
 		i++;
 		k++;
 	}
+
 	while (j < n2)
 	{
 		array[k] = rArr[j];
@@ -181,6 +172,7 @@ void mergeCompare(Resident *array, int left, int mid, int right, int sortField)
 	delete[] lArr;
 	delete[] rArr;
 }
+
 void mergeSort(Resident *array, int left, int right, int sortField)
 {
 
@@ -193,35 +185,58 @@ void mergeSort(Resident *array, int left, int right, int sortField)
 	}
 }
 
+// Function to split
 int partition(Resident *array, int low, int high, int sortField)
 {
 
+	// Select the currently highest element as the pivot
 	Resident pivot = array[high];
+
+	// Declare i variable to keep track of the right position of pivot found so far
 	int i = low - 1;
 
+	// Traverse from arr[low] until arr[high]
 	for (int j = low; j < high; j++)
 	{
-		if (compare(array[j], pivot, sortField) <= 0)
+		/* Get condition based on the selected criteria and
+		   identify if the current value is less than or equals to the pivot
+		*/
+		if (compare(array[j], pivot, sortField))
 		{
-			i++;
+			i++; // Increment index
+
+			// Swap current element into the correct position
 			Resident temp = array[i];
 			array[i] = array[j];
 			array[j] = temp;
 		}
 	}
+
+	// Place pivot in its correct sorted position
+	// (right after the last smaller element)
 	Resident temp = array[i + 1];
 	array[i + 1] = array[high];
 	array[high] = temp;
+
+	// Return the pivot index
 	return i + 1;
 }
+
+// QuickSort function
 void quickSort(Resident *array, int low, int high, int sortField)
 {
+
+	// If there is more than one element
 	if (low < high)
 	{
+		// Partition the array and get pivot index
 		int pi = partition(array, low, high, sortField);
 
-		quickSort(array, low, pi - 1, sortField);  // left
-		quickSort(array, pi + 1, high, sortField); // right
+		// Recursively sort elements before pivot
+		quickSort(array, low, pi - 1, sortField);
+
+		// Recursively sort elements after pivot
+		quickSort(array, pi + 1, high, sortField);
 	}
 }
 

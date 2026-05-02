@@ -308,11 +308,24 @@ void LinkedList::BubbleSort(ResidentNode *head)
 
 void LinkedList::DeleteFirst()
 {
+    // If head is null, print message and return
+    if (head == nullptr)
+    {
+        cout << "End of file." << endl;
+        return;
+    }
+
+    // Otherwise, create temp pointer
     ResidentNode *temp = head;
+
+    // Move head to next node
     head = temp->next;
+
+    // Delete temp
     delete temp;
 
-    cout << "This node has been deleted successfully!";
+    // Print successful message
+    cout << "This node has been deleted successfully!" << endl;
 }
 
 ResidentNode *LinkedList::merge(ResidentNode *left, ResidentNode *right)

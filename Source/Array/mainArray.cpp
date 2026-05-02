@@ -264,7 +264,7 @@ int main()
     bool continueData = true;
     while (continueData)
     {
-        cout << "\nPlease enter the CSV file number: \n";
+        cout << "\nPlease enter the CSV file option: \n";
         cout << " 1. City A\n";
         cout << " 2. City B\n";
         cout << " 3. City C\n";

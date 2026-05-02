@@ -12,7 +12,7 @@ int main()
     bool continueData = true;
     while (continueData)
     {
-        cout << "\nPlease enter the CSV file optionber: \n";
+        cout << "\nPlease enter the CSV file option: \n";
         cout << " 1. City A\n";
         cout << " 2. City B\n";
         cout << " 3. City C\n";
@@ -94,7 +94,7 @@ int main()
             switch (mainOption)
             {
             case 1:
-                ageGroupCategorisation(myList);
+                ageGroupCategorisation(myList, title);
                 break;
             case 2:
                 // Waiting for chen hong zi

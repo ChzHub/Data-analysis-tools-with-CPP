@@ -421,46 +421,47 @@ int main()
 
     //====================     Sorted - Linear vs Sorted LinkedList          ===================================
 
-    // LinkedList *myList = new LinkedList();
-    // myList->importCSV(myList, "Data/dataset1-cityA.csv");
-    // myList->importCSV(myList, "Data/dataset2-cityB.csv");
-    // myList->importCSV(myList, "Data/dataset3-cityc.csv");
+    LinkedList *myList = new LinkedList();
+    myList->importCSV(myList, "Data/dataset1-cityA.csv");
+    myList->importCSV(myList, "Data/dataset2-cityB.csv");
+    myList->importCSV(myList, "Data/dataset3-cityc.csv");
+    myList->BubbleSort(myList->head);
 
-    // // Sort the list
+    // Sort the list
 
-    // cout << endl
-    //      << "Bubble Sort in Linked List: " << endl;
+    cout << endl
+         << "Bubble Sort in Linked List: " << endl;
 
-    // auto sortedList = steady_clock::now();
-    // myList->BubbleSort(myList->head);
-    // // linearSearchForAgeGroup(myList->head, startVal, endVal);
+    auto sortedList = steady_clock::now();
+    myList->BubbleSort(myList->head);
+    // linearSearchForAgeGroup(myList->head, startVal, endVal);
 
-    // auto endList = steady_clock::now();
-    // auto listDuration = duration_cast<microseconds>(endList - sortedList);
+    auto endList = steady_clock::now();
+    auto listDuration = duration_cast<microseconds>(endList - sortedList);
 
-    // LinkedList *newList = new LinkedList();
-    // newList->importCSV(newList, "Data/dataset1-cityA.csv");
-    // newList->importCSV(newList, "Data/dataset2-cityB.csv");
-    // newList->importCSV(newList, "Data/dataset3-cityc.csv");
+    LinkedList *newList = new LinkedList();
+    newList->importCSV(newList, "Data/dataset1-cityA.csv");
+    newList->importCSV(newList, "Data/dataset2-cityB.csv");
+    newList->importCSV(newList, "Data/dataset3-cityc.csv");
 
-    // // Sort the array
-    // cout << endl
-    //      << "Bubble Sort in Array: " << endl; // Linear Search
+    // Sort the array
+    cout << endl
+         << "Bubble Sort in Array: " << endl; // Linear Search
 
-    // // Sorted linear search in array
-    // auto sortedStart = steady_clock::now();
-    // newList->mergeSort(newList->head);
-    // // linearSearchForAgeGroup(arr, count, startVal, endVal);
+    // Sorted linear search in array
+    auto sortedStart = steady_clock::now();
+    newList->mergeSort(newList->head);
+    // linearSearchForAgeGroup(arr, count, startVal, endVal);
 
-    // // End time
-    // auto sortedEnd = steady_clock::now();
-    // auto arrayDuration = duration_cast<microseconds>(sortedEnd - sortedStart);
+    // End time
+    auto sortedEnd = steady_clock::now();
+    auto arrayDuration = duration_cast<microseconds>(sortedEnd - sortedStart);
 
-    // cout << endl
-    //      << "Time elapsed for linked list Bubble Sort: " << listDuration.count();
+    cout << endl
+         << "Time elapsed for linked list Bubble Sort: " << listDuration.count();
 
-    // cout << endl
-    //      << "Time elapsed for array Bubble Sort: " << arrayDuration.count();
+    cout << endl
+         << "Time elapsed for array Bubble Sort: " << arrayDuration.count();
 
-    // newList->displayList();
+    newList->displayList();
 }

@@ -1,26 +1,35 @@
 #include "../../Header/LinkedList.hpp"
 
-void ageGroupCategorisation(LinkedList *myList)
+void ageGroupCategorisation(LinkedList *myList, string cityName)
 {
+    cout << "\n========== " << cityName << " AGE GROUP ANALYSIS ==========\n";
+
     // Children & Teenager
     LinkedList *teenagerList = getAgeGroups(myList, 6, 17);
-    printAgeGroupDetails(teenagerList, "Age Group 6 - 17 (Children & Teenagers): ");
+    printAgeGroupDetails(teenagerList, "Age Group 6 - 17 ");
 
     // University Students / Young Adults
     LinkedList *uniStudList = getAgeGroups(myList, 18, 25);
-    printAgeGroupDetails(uniStudList, "Age Group 18-25 (University Students / Young Adults): ");
+    printAgeGroupDetails(uniStudList, "Age Group 18-25 ");
 
     // Working Adults (Early Career)
     LinkedList *earlyWorkingAdult = getAgeGroups(myList, 26, 45);
-    printAgeGroupDetails(earlyWorkingAdult, "Age Group 26-45 (Working Adults (Early Career)): ");
+    printAgeGroupDetails(earlyWorkingAdult, "Age Group 26-45 ");
 
     // Working Adults (Late Career)
     LinkedList *lateWorkingAdult = getAgeGroups(myList, 46, 60);
-    printAgeGroupDetails(lateWorkingAdult, "Age Group 46-60 (Working Adult (Late Career)): ");
+    printAgeGroupDetails(lateWorkingAdult, "Age Group 46-60 ");
 
     // Working Adults (Early Career)
     LinkedList *senior = getAgeGroups(myList, 61, 100);
-    printAgeGroupDetails(senior, "Age Group 61-100 (Senior): ");
+    printAgeGroupDetails(senior, "Age Group ");
+
+    // Free unused memories after printing
+    delete teenagerList;
+    delete uniStudList;
+    delete earlyWorkingAdult;
+    delete lateWorkingAdult;
+    delete senior;
 }
 
 // Function to print out details of each age group
@@ -35,12 +44,13 @@ void printAgeGroupDetails(LinkedList *myList, string title)
     double total = totalCarbonEmission(myList);
     double avg = total / myList->getSize();
 
-    cout << string(2, '\n') << string(110, '-') << endl;
+    cout << endl
+         << string(50, '-') << endl;
     cout << title << endl;
-    cout << string(110, '-') << endl;
+    cout << string(50, '-') << endl;
     cout << "Most preferred mode of transport: " << mostUsed << endl;
-    cout << "Total carbon emissions produced: " << total << endl;
-    cout << "Average carbon emission per resident: " << avg << endl;
+    cout << "Total carbon emission: " << total << " kg CO2\n";
+    cout << "Average emission per resident: " << avg << " kg CO2\n";
 }
 
 // The new list continuously link nodes from currList head until the condition is not satisfied

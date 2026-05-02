@@ -1,50 +1,4 @@
-#include "LinkedList.c++"
-
-// Load data from CSV file into the given LinkedList object (tail insertion to preserve order)
-bool loadFromCSV(LinkedList &list, const string &filename)
-{
-    ifstream file(filename);
-    if (!file.is_open())
-    {
-        cerr << "Error: Unable to open file " << filename << endl;
-        return false;
-    }
-
-    string line;
-    getline(file, line); // Skip header line
-
-    while (getline(file, line))
-    {
-        if (line.empty())
-            continue;
-        stringstream ss(line);
-        string token;
-        string id, mode;
-        int age, days;
-        double dist, factor;
-
-        // Parse CSV line: ResidentID,Age,ModeOfTransport,DailyDistance,CarbonEmissionFactor,AverageDayPerMonth
-        getline(ss, token, ',');
-        id = token;
-        getline(ss, token, ',');
-        age = stoi(token);
-        getline(ss, token, ',');
-        mode = token;
-        getline(ss, token, ',');
-        dist = stod(token);
-        getline(ss, token, ',');
-        factor = stod(token);
-        getline(ss, token, ',');
-        days = stoi(token);
-
-        // Insert at the tail of the linked list
-        list.InsertAtTail(id, mode, age, days, dist, factor);
-    }
-
-    file.close();
-    cout << "Successfully loaded " << filename << " (" << list.getSize() << " records)\n";
-    return true;
-}
+#include "../../Header/LinkedList.hpp"
 
 // Return city label based on CSV dataset name
 string getCityLabel(const string &filename)
@@ -150,17 +104,14 @@ void analyzeEmissions(LinkedList &list, int minAge, int maxAge, const string &gr
 int main()
 {
     string files[] = {
-        "Data/dataset1-cityA.csv",
-        "Data/dataset2-cityB.csv",
-        "Data/dataset3-cityC.csv"};
+        "../Data/dataset1-cityA.csv",
+        "../Data/dataset2-cityB.csv",
+        "../Data/dataset3-cityC.csv"};
 
     for (const string &file : files)
     {
         LinkedList dataset; // Create a new linked list object for each city
-        if (!loadFromCSV(dataset, file))
-        {
-            continue; // Skip if the file cannot be opened
-        }
+        importCSV(&dataset, file);
 
         cout << "\n=============== " << getCityLabel(file) << " ===============\n\n";
 
