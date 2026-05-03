@@ -143,7 +143,6 @@ void runSortResults(LinkedList &list, string field)
     list.clone(temp2);
 
     comparisons = 0;
-    depth = 0;
     maxDepth = 0;
     start = chrono::high_resolution_clock::now();
     temp2.head = mergeSort(temp2.head, field, comparisons, 0, maxDepth);

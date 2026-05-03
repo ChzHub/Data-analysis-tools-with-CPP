@@ -54,9 +54,10 @@ public:
     void clone(LinkedList &target);
 };
 
-//======================================     Analysis Utility Functions for Linked List    =====================================================
+//======================================     Import CSV Functions    =====================================================
 void importCSV(LinkedList *, string);
 
+//======================================     Analysis Utility Functions    =====================================================
 void ageGroupCategorisation(LinkedList *myList, string cityName);
 
 LinkedList *getAgeGroups(LinkedList *, int, int);
@@ -75,4 +76,5 @@ void printEmissionRow(const string &mode, int count, double totalEmission);
 void analyzeEmissions(LinkedList *list, int minAge, int maxAge, const string &groupName);
 
 void performCarbonAnalysis(LinkedList *list, const string &cityLabel);
+
 #endif // End of file

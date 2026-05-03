@@ -1,4 +1,4 @@
-﻿#include "../../Header/Resident.h"
+﻿#include "../../Header/Resident.hpp"
 
 // ================= Dynamic Array =================
 
@@ -115,7 +115,7 @@ DynamicArray readCSV(string filename)
     return residents;
 }
 
-// ================= Question 4 =================
+// ================= Analysis Utility Functions for Linked List (Question 4) =================
 
 void analyze(DynamicArray &residents, string cityName)
 {
@@ -202,11 +202,8 @@ void analyze(DynamicArray &residents, string cityName)
     //  Output results
     for (int i = 0; i < GROUPS; i++)
     {
-        cout << "\nAge Group: " << groupNames[i] << endl;
-
         if (count[i] == 0)
         {
-            cout << "No data\n";
             continue;
         }
 
@@ -224,7 +221,11 @@ void analyze(DynamicArray &residents, string cityName)
 
         double avg = totalEmission[i] / count[i];
 
-        cout << "Most preferred transport: " << mostUsed << endl;
+        cout << endl
+             << string(50, '-') << endl;
+        cout << "Age Group: " << groupNames[i] << endl;
+        cout << string(50, '-') << endl;
+        cout << "Most preferred mode of transport: " << mostUsed << endl;
         cout << "Total carbon emission: " << totalEmission[i] << " kg CO2\n";
         cout << "Average emission per resident: " << avg << " kg CO2\n";
     }
@@ -237,7 +238,7 @@ void analyze(DynamicArray &residents, string cityName)
     }
 }
 
-// ================= Question 5 =================
+// ================= Carbon Emission Analysis (Question 5)=================
 void carbonAnalysis(DynamicArray &residents, string cityName)
 {
     const int GROUPS = 5;

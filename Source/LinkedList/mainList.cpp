@@ -84,12 +84,12 @@ int main()
         bool continueMain = true;
         while (continueMain)
         {
-            cout << "\n========================================" << endl;
+            cout << "\n=========================================================" << endl;
             cout << "Main Menu:" << endl;
             cout << "1. Age Group Categorisation" << endl;
             cout << "2. Carbon Emission Analysis" << endl;
-            cout << "3. Sort Dataset" << endl;
-            cout << "4. Search Dataset" << endl;
+            cout << "3. Sort Experiment" << endl;
+            cout << "4. Search Experiment" << endl;
             cout << "5. Exit" << endl;
             cout << "Enter your choice: ";
 

@@ -1,4 +1,4 @@
-#include "../../Header/Resident.h"
+#include "../../Header/Resident.hpp"
 
 Resident *importCSV(string filename, int &fileSize)
 {

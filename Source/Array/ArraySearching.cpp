@@ -1,4 +1,4 @@
-﻿#include "../../Header/Resident.h"
+﻿#include "../../Header/Resident.hpp"
 
 // unsort searching algorithm -- linear
 AttributeResult linearSearchByAge(Resident *array, int size, int minAge, int maxAge)
@@ -387,36 +387,4 @@ int findFirstIndexByDistance(Resident array[], int size, double distance, long l
 		}
 	}
 	return result;
-}
-
-void printSearchResult(const AttributeResult &result, Resident array[], const string &title)
-{
-	cout << "\n"
-		 << title << endl;
-	cout << endl;
-
-	if (result.count == 0)
-	{
-		return;
-	}
-
-	cout << "Number    ID     Age    Mode of Transport      Daily of Distance(km)  Carbon Emission Factor    Days Per Month    " << endl;
-
-	int displayCount = (result.count < 10) ? result.count : 10;
-	for (int i = 0; i < displayCount; i++)
-	{
-		int idx = result.indices[i];
-		cout << " " << setw(3) << (i + 1)
-			 << setw(9) << array[idx].Id
-			 << setw(7) << array[idx].Age
-			 << setw(15) << array[idx].ModeOfTransport
-			 << setw(25) << fixed << setprecision(2) << array[idx].DailyDistance
-			 << setw(24) << fixed << setprecision(4) << array[idx].CarbonEmissionFactor
-			 << setw(20) << array[idx].AverageDayPerMonth << endl;
-	}
-
-	if (result.count > 10)
-	{
-		cout << (result.count - 10) << " Record not displayed" << endl;
-	}
 }

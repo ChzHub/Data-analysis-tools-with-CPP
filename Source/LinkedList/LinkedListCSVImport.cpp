@@ -9,7 +9,7 @@ void importCSV(LinkedList *list, string filePath)
 
     if (!file.is_open())
     {
-        cout << "Error opening file!" << endl;
+        cout << "Error opening file on " << filePath << endl;
         return;
     }
     // Remove the header
