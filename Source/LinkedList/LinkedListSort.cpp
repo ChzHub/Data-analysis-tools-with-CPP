@@ -98,8 +98,8 @@ ResidentNode *mergeSort(ResidentNode *head, string field, int &comparisons, int 
     ResidentNode *mid = slow->next;
     slow->next = nullptr;
 
-    ResidentNode *left = mergeSort(head, field, comparisons, ++depth, maxDepth);
-    ResidentNode *right = mergeSort(mid, field, comparisons, ++depth, maxDepth);
+    ResidentNode *left = mergeSort(head, field, comparisons, depth + 1, maxDepth);
+    ResidentNode *right = mergeSort(mid, field, comparisons, depth + 1, maxDepth);
 
     return merge(left, right, field, comparisons);
 }
@@ -186,8 +186,8 @@ ResidentNode *quickSort(ResidentNode *head, string field, int &comparisons, int 
     }
 
     // Recursively sort partitions
-    less = quickSort(less, field, comparisons, ++depth, maxDepth);
-    greaterOrEqual = quickSort(greaterOrEqual, field, comparisons, ++depth, maxDepth);
+    less = quickSort(less, field, comparisons, depth + 1, maxDepth);
+    greaterOrEqual = quickSort(greaterOrEqual, field, comparisons, depth + 1, maxDepth);
 
     // Reconnect lists
     ResidentNode *newHead = nullptr;
