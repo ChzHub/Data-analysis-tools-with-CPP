@@ -196,8 +196,10 @@ void runSearchExperiments(Resident data[], int size)
     delete[] sortedByDistance;
 }
 
+// Function to run sorting experiments
 void runSortingExperiments(Resident data[], int size)
 {
+    // Display current dataset summary
     cout << "\n";
     cout << "Sorting Experiment Report - Bubble, Merge and Quick" << endl;
     cout << "\n";
@@ -206,13 +208,16 @@ void runSortingExperiments(Resident data[], int size)
     cout << "Size of each record: " << sizeof(Resident) << " byte" << endl;
     cout << "Total memory usage: " << (sizeof(Resident) * size) / 1024.0 << " KB" << endl;
 
+    // Create temporary arrays to prevent affecting the original dataset
     Resident *bubbleTemp = copyArray(data, size);
     Resident *mergeTemp = copyArray(data, size);
     Resident *quickTemp = copyArray(data, size);
 
+    // Loop as long as continueSort is true
     bool continueSort = true;
     while (continueSort)
     {
+        // Display Menu to prompt user's input in selecting sorting criteria
         cout << "\n========================================" << endl;
         cout << "Sort Menu:" << endl;
         cout << "1. Sort by age" << endl;
@@ -222,17 +227,17 @@ void runSortingExperiments(Resident data[], int size)
         cout << "Enter your choice: ";
 
         int searchNum;
-        cin >> searchNum;
+        cin >> searchNum; // Get user input
 
-        switch (searchNum)
+        switch (searchNum) // Switch experiment case based on user input
         {
-        case 1:
+        case 1: // Age
             SortingSelect(bubbleTemp, mergeTemp, quickTemp, size, 1, "Experiment 1: Sorting by age");
             break;
-        case 2:
+        case 2: // Distance
             SortingSelect(bubbleTemp, mergeTemp, quickTemp, size, 2, "Experiment 2: Sorting by Daily Distance");
             break;
-        case 3:
+        case 3: // Carbon Emission Factor
             SortingSelect(bubbleTemp, mergeTemp, quickTemp, size, 3, "Experiment 3: Sorting by Carbon Emission Factor");
             break;
         case 4:
@@ -397,6 +402,7 @@ int main()
     return 0;
 }
 
+// Function to print the result summary from the experiment
 void printSearchAttributeResult(const string title, const AttributeResult &linearResultUnsort, const AttributeResult &binaryResult)
 {
     cout << "\n ================== " << title << " [Array] ================== " << endl;
@@ -418,6 +424,8 @@ void printSearchAttributeResult(const string title, const AttributeResult &linea
 
     cout << "===========================================================================" << endl;
 }
+
+// Function to print the result summary from the experiment
 void printSortingAttributeResult(const string title, const AttributeResult &bubbleResult, const AttributeResult &mergeResult, const AttributeResult &quickResult)
 {
     cout << "\n ================== " << title << " [Array] ================== " << endl;
@@ -443,12 +451,18 @@ void printSortingAttributeResult(const string title, const AttributeResult &bubb
 
     cout << "===========================================================================" << endl;
 }
+
+// Function to group other related functions for the sorting experiment
 void SortingSelect(Resident *bubbleTemp, Resident *mergeTemp, Resident *quickTemp, int size, int sortField, string title)
 {
+    // Run sorting algorithm and get the result
     AttributeResult bubbleResult = BubbleResult(bubbleTemp, size, sortField);
     AttributeResult mergeResult = MergeResult(mergeTemp, 0, size - 1, sortField);
     AttributeResult quickResult = QuickResult(quickTemp, 0, size - 1, sortField);
 
+    // Print the result
     printSortingAttributeResult(title, bubbleResult, mergeResult, quickResult);
+
+    // Print the sorted dataset
     printSortResult(bubbleResult, bubbleTemp);
 }

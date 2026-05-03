@@ -144,8 +144,10 @@ void runSortResults(LinkedList &list, string field)
     list.clone(temp2);
 
     comparisons = 0;
+    depth = 0;
+    maxDepth = 0;
     start = chrono::high_resolution_clock::now();
-    temp2.head = mergeSort(temp2.head, field, comparisons);
+    temp2.head = mergeSort(temp2.head, field, comparisons, depth, maxDepth);
 
     temp2.tail = temp2.head;
 
@@ -169,7 +171,7 @@ void runSortResults(LinkedList &list, string field)
     maxDepth = 0;
 
     start = chrono::high_resolution_clock::now();
-    temp3.head = quickSort(temp3.head, field, comparisons);
+    temp3.head = quickSort(temp3.head, field, comparisons, depth, maxDepth);
 
     temp3.tail = temp3.head;
 
