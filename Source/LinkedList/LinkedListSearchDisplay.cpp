@@ -1,6 +1,6 @@
-#include "LinkedListSearchDisplay.hpp"
-#include "LinkedListSearch.hpp"
-#include "LinkedListSort.hpp"
+#include "../../Header/LinkedListSearchDisplay.hpp"
+#include "../../Header/LinkedListSearch.hpp"
+#include "../../Header/LinkedListSort.hpp"
 #include <iostream>
 #include <string>
 #include <chrono>
