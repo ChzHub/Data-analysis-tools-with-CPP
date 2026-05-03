@@ -240,7 +240,7 @@ void runSearchResult(LinkedList& list, int choice)
         {
             cout << "Searching for transport mode: " << mode << "..." << endl << endl;
 
-            cout << " ==================Experiment 1: Search by Mode Of Transportation==================" << endl << endl;
+            cout << " ==================Experiment 2: Search by Mode Of Transportation==================" << endl << endl;
 
             // Search unsorted list
             comparisons = 0;
@@ -277,7 +277,7 @@ void runSearchResult(LinkedList& list, int choice)
             else
                 cout << "Searching for distances less than " << threshold << " km...\n";
 
-            cout << " ==================Experiment 1: Search by Distance Threshold==================" << endl << endl;
+            cout << " ==================Experiment 3: Search by Distance Threshold==================" << endl << endl;
 
             // Search unsorted list
             comparisons = 0;
