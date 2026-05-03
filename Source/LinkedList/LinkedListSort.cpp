@@ -73,10 +73,16 @@ ResidentNode *bubbleSort(ResidentNode *head, string field, int &comparisons)
 }
 
 // Merge sort
-ResidentNode *mergeSort(ResidentNode *head, string field, int &comparisons)
+ResidentNode *mergeSort(ResidentNode *head, string field, int &comparisons, int depth, int &maxDepth)
 {
     if (!head || !head->next)
+    {
+        if (depth > maxDepth)
+        {
+            maxDepth = depth;
+        }
         return head;
+    }
 
     // Find middle using slow/fast pointer
     ResidentNode *slow = head;
@@ -92,8 +98,8 @@ ResidentNode *mergeSort(ResidentNode *head, string field, int &comparisons)
     ResidentNode *mid = slow->next;
     slow->next = nullptr;
 
-    ResidentNode *left = mergeSort(head, field, comparisons);
-    ResidentNode *right = mergeSort(mid, field, comparisons);
+    ResidentNode *left = mergeSort(head, field, comparisons, ++depth, maxDepth);
+    ResidentNode *right = mergeSort(mid, field, comparisons, ++depth, maxDepth);
 
     return merge(left, right, field, comparisons);
 }
@@ -121,10 +127,16 @@ ResidentNode *merge(ResidentNode *left, ResidentNode *right, string field, int &
 }
 
 // Quick sort
-ResidentNode *quickSort(ResidentNode *head, string field, int &comparisons)
+ResidentNode *quickSort(ResidentNode *head, string field, int &comparisons, int depth, int &maxDepth)
 {
     if (!head || !head->next)
+    {
+        if (depth > maxDepth)
+        {
+            maxDepth = depth;
+        }
         return head;
+    }
 
     ResidentNode *pivot = head;
     ResidentNode *less = nullptr;
@@ -174,8 +186,8 @@ ResidentNode *quickSort(ResidentNode *head, string field, int &comparisons)
     }
 
     // Recursively sort partitions
-    less = quickSort(less, field, comparisons);
-    greaterOrEqual = quickSort(greaterOrEqual, field, comparisons);
+    less = quickSort(less, field, comparisons, ++depth, maxDepth);
+    greaterOrEqual = quickSort(greaterOrEqual, field, comparisons, ++depth, maxDepth);
 
     // Reconnect lists
     ResidentNode *newHead = nullptr;

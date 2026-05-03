@@ -84,6 +84,8 @@ void runSortResults(LinkedList &list, string field)
     int comparisons = 0;
     long long timeTaken = 0;
     long long memory = sizeof(ResidentNode) * list.getSize();
+    int depth = 0;
+    int maxDepth = 0;
 
     // Print experiment header based on field
     if (field == "AGE")
@@ -114,6 +116,7 @@ void runSortResults(LinkedList &list, string field)
     temp1.head = bubbleSort(temp1.head, field, comparisons);
     auto end = chrono::high_resolution_clock::now();
     timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
+    memory = sizeof(bool) + sizeof(ResidentNode *) * 4;
     printSortResults("Bubble Sort", comparisons, timeTaken, memory);
 
     // Merge Sort
@@ -122,8 +125,10 @@ void runSortResults(LinkedList &list, string field)
 
     comparisons = 0;
     start = chrono::high_resolution_clock::now();
-    temp2.head = mergeSort(temp2.head, field, comparisons);
+    temp2.head = mergeSort(temp2.head, field, comparisons, depth, maxDepth);
     end = chrono::high_resolution_clock::now();
+    memory = maxDepth * sizeof(ResidentNode *) * 5;
+
     timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
     printSortResults("Merge Sort", comparisons, timeTaken, memory);
 
@@ -132,9 +137,14 @@ void runSortResults(LinkedList &list, string field)
     list.clone(temp3);
 
     comparisons = 0;
+    depth = 0;
+    maxDepth = 0;
+
     start = chrono::high_resolution_clock::now();
-    temp3.head = quickSort(temp3.head, field, comparisons);
+    temp3.head = quickSort(temp3.head, field, comparisons, depth, maxDepth);
     end = chrono::high_resolution_clock::now();
+    memory = maxDepth * sizeof(ResidentNode *) * 7;
+
     timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
     printSortResults("Quick Sort", comparisons, timeTaken, memory);
 
