@@ -1,6 +1,6 @@
-#include "../../Header/LinkedListSearchDisplay.hpp"
-#include "../../Header/LinkedListSearch.hpp"
-#include "../../Header/LinkedListSort.hpp"
+#include "LinkedListSearchDisplay.hpp"
+#include "LinkedListSearch.hpp"
+#include "LinkedListSort.hpp"
 #include <iostream>
 #include <string>
 #include <chrono>
@@ -26,7 +26,7 @@ int getSearchChoice()
 }
 
 // Print search performance results
-void printSearchResults(string title, int records, int comparisons, long double timeTaken, long long memory)
+void printSearchResults(string title, int records, int comparisons, long long timeTaken, long long memory)
 {
     cout << title << ": " << endl;
     cout << left << setw(25) << "   Records:" << right << setw(10) << records << endl;
@@ -41,68 +41,68 @@ void getSearchCriteria(int choice, int &minAge, int &maxAge, string &mode, doubl
 {
     switch (choice)
     {
-    case 1:
-        // Age range input
-        cout << "Enter the min age: ";
-        cin >> minAge;
+        case 1:
+            // Age range input
+            cout << "Enter the min age: ";
+            cin >> minAge;
 
-        cout << "Enter the max age: ";
-        cin >> maxAge;
-        break;
+            cout << "Enter the max age: ";
+            cin >> maxAge;
+            break;
 
-    case 2:
-        // Transport mode input
-        cout << "Enter the mode of transportation: ";
-        cin.ignore();
-        getline(cin, mode);
-        break;
+        case 2:
+            // Transport mode input
+            cout << "Enter the mode of transportation: ";
+            cin.ignore();
+            getline(cin, mode);
+            break;
 
-    case 3:
-        // Distance threshold input
-        cout << "Enter the distance threshold (km): ";
-        cin >> threshold;
+        case 3:
+            // Distance threshold input
+            cout << "Enter the distance threshold (km): ";
+            cin >> threshold;
 
-        // Choose comparison direction
-        char confirm;
-        cout << "Search for distance greater than " << threshold << " km? (y/n): ";
-        cin >> confirm;
+            // Choose comparison direction
+            char confirm;
+            cout << "Search for distance greater than " << threshold << " km? (y/n): ";
+            cin >> confirm;
 
-        if (confirm == 'y' || confirm == 'Y')
-        {
-            condition = 1;
-        }
-        else if (confirm == 'n' || confirm == 'N')
-        {
-            condition = 2;
-        }
-        else
-        {
-            cout << "Invalid input.\n";
-            return;
-        }
-        break;
+            if (confirm == 'y' || confirm == 'Y')
+            {
+                condition = 1;
+            }
+            else if (confirm == 'n' || confirm == 'N')
+            {
+                condition = 2;
+            }
+            else
+            {
+                cout << "Invalid input.\n";
+                return;
+            }
+            break;
 
-    default:
-        cout << "Invalid choice!\n";
-        break;
+        default:
+            cout << "Invalid choice!\n";
+            break;
     }
 }
 
 // Print search results table
-void printSearchTable(LinkedList &list, string label)
+void printSearchTable(LinkedList& list, string label)
 {
     cout << "======================================================" << endl;
     cout << "Linear search results (" << label << "):\n";
 
-    cout << left << setw(8) << "Number"
-         << left << setw(8) << "ID"
-         << left << setw(8) << "Age"
-         << left << setw(25) << "Mode of Transport"
-         << left << setw(22) << "Daily Distance (km)"
-         << left << setw(30) << "Carbon Emission Factor"
+    cout << left << setw(8)  << "Number" 
+         << left << setw(8)  << "ID" 
+         << left << setw(8)  << "Age" 
+         << left << setw(25) << "Mode of Transport" 
+         << left << setw(22) << "Daily Distance (km)" 
+         << left << setw(30) << "Carbon Emission Factor" 
          << left << setw(18) << "Days Per Month" << endl;
 
-    ResidentNode *curr = list.head;
+    ResidentNode* curr = list.head;
     int count = 1;
     int displayed = 0;
     const int maxDisplay = 10;
@@ -128,13 +128,41 @@ void printSearchTable(LinkedList &list, string label)
     if (curr)
     {
         int remaining = list.getSize() - maxDisplay;
-        cout << "\n"
-             << remaining << " records not displayed" << endl;
+        cout << "\n" << remaining << " records not displayed" << endl;
     }
 }
 
+void runSearch(LinkedList& list)
+{
+    int choice;
+
+    do
+    {
+        cout << "\nSelect the search criterion:" << endl;
+        cout << "1. Search by Age Group" << endl;
+        cout << "2. Search by Mode of Transport" << endl;
+        cout << "3. Search by Distance Threshold" << endl;
+        cout << "4. Exit" << endl;
+        cout << "Enter your choice (1-4): ";
+        
+        cin >> choice;
+
+        if (choice >= 1 && choice <= 3)
+        {
+            runSearchResult(list, choice);
+        }
+        else if (choice != 4)
+        {
+            cout << "Invalid choice. Try again.\n";
+        }
+
+    } while (choice != 4);
+
+    cout << "Exiting search..." << endl;
+}
+
 // Run selected search experiment
-void runSearchResult(LinkedList &list, int choice)
+void runSearchResult(LinkedList& list, int choice)
 {
     int minAge = 0, maxAge = 0;
     string mode;
@@ -154,15 +182,19 @@ void runSearchResult(LinkedList &list, int choice)
     string field;
 
     // Choose sorting field for sorted version
-    if (choice == 1)
+    if (choice == 1) 
         field = "AGE";
-    else if (choice == 3)
+    else if (choice == 3) 
         field = "DISTANCE";
-    else
-        field = "AGE";
+    else field = "AGE";
 
     // Sort list before searching
     sortedList.head = bubbleSort(sortedList.head, field, sortComparisons);
+
+    sortedList.tail = sortedList.head;
+    
+    while (sortedList.tail && sortedList.tail->next)
+        sortedList.tail = sortedList.tail->next;
 
     int comparisons;
     long long timeTaken;
@@ -170,114 +202,114 @@ void runSearchResult(LinkedList &list, int choice)
 
     switch (choice)
     {
-    case 1:
-    {
-        cout << "Searching for ages between " << minAge << " and " << maxAge << "..." << endl
-             << endl;
+        case 1:
+        {
+            cout << "Searching for ages between " << minAge << " and " << maxAge << "..." << endl << endl;
 
-        cout << "\n ================== Experiment 1: Search by Age Group [Linked List] ================== " << endl
-             << endl;
+            cout << " ==================Experiment 1: Search by Age Group==================" << endl << endl;
 
-        // Search unsorted list
-        comparisons = 0;
-        auto start = chrono::high_resolution_clock::now();
-        LinkedList unsorted = searchAgeGroup(unsortedList.head, minAge, maxAge, comparisons);
-        auto end = chrono::high_resolution_clock::now();
+            // Search unsorted list
+            comparisons = 0;
+            auto start = chrono::high_resolution_clock::now();
+            LinkedList unsorted = searchAgeGroup(unsortedList.head, minAge, maxAge, comparisons);
+            auto end = chrono::high_resolution_clock::now();
 
-        timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
-        memory = sizeof(ResidentNode) * unsorted.getSize() + 1;
+            timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
+            memory = sizeof(ResidentNode) * unsorted.getSize();
 
-        printSearchResults("Linear Search (Unsorted)", unsorted.getSize(), comparisons, timeTaken, memory);
+            printSearchResults("Linear Search (Unsorted)", unsorted.getSize(), comparisons, timeTaken, memory);
 
-        // Search sorted list
-        comparisons = 0;
-        start = chrono::high_resolution_clock::now();
-        LinkedList sorted = searchAgeGroup(sortedList.head, minAge, maxAge, comparisons);
-        end = chrono::high_resolution_clock::now();
+            // Search sorted list
+            comparisons = 0;
+            start = chrono::high_resolution_clock::now();
+            LinkedList sorted = searchAgeGroup(sortedList.head, minAge, maxAge, comparisons);
+            end = chrono::high_resolution_clock::now();
 
-        timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
-        memory = sizeof(ResidentNode) * sorted.getSize() + 1;
+            timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
+            memory = sizeof(ResidentNode) * sorted.getSize();
 
-        printSearchResults("Linear Search (Sorted)", sorted.getSize(), comparisons, timeTaken, memory);
+            printSearchResults("Linear Search (Sorted)", sorted.getSize(), comparisons, timeTaken, memory);
 
-        printSearchTable(unsorted, "unsorted");
-        printSearchTable(sorted, "sorted");
+            printSearchTable(unsorted, "unsorted");
+            printSearchTable(sorted, "sorted");
 
-        break;
+            break;
+        }
+
+        case 2:
+        {
+            cout << "Searching for transport mode: " << mode << "..." << endl << endl;
+
+            cout << " ==================Experiment 1: Search by Mode Of Transportation==================" << endl << endl;
+
+            // Search unsorted list
+            comparisons = 0;
+            auto start = chrono::high_resolution_clock::now();
+            LinkedList unsorted = searchTransport(unsortedList.head, mode, comparisons);
+            auto end = chrono::high_resolution_clock::now();
+
+            timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
+            memory = sizeof(ResidentNode) * unsorted.getSize();
+
+            printSearchResults("Linear Search (Unsorted)", unsorted.getSize(), comparisons, timeTaken, memory);
+
+            // Search sorted list
+            comparisons = 0;
+            start = chrono::high_resolution_clock::now();
+            LinkedList sorted = searchTransport(sortedList.head, mode, comparisons);
+            end = chrono::high_resolution_clock::now();
+
+            timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
+            memory = sizeof(ResidentNode) * sorted.getSize();
+
+            printSearchResults("Linear Search (Sorted)", sorted.getSize(), comparisons, timeTaken, memory);
+
+            printSearchTable(unsorted, "unsorted");
+            printSearchTable(sorted, "sorted");
+
+            break;
+        }
+
+        case 3:
+        {
+            if (condition == 1)
+                cout << "Searching for distances greater than " << threshold << " km...\n";
+            else
+                cout << "Searching for distances less than " << threshold << " km...\n";
+
+            cout << " ==================Experiment 1: Search by Distance Threshold==================" << endl << endl;
+
+            // Search unsorted list
+            comparisons = 0;
+            auto start = chrono::high_resolution_clock::now();
+            LinkedList unsorted = searchDistance(unsortedList.head, threshold, condition, comparisons);
+            auto end = chrono::high_resolution_clock::now();
+
+            timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
+            memory = sizeof(ResidentNode) * unsorted.getSize();
+
+            printSearchResults("Linear Search (Unsorted)", unsorted.getSize(), comparisons, timeTaken, memory);
+
+            // Search sorted list
+            comparisons = 0;
+            start = chrono::high_resolution_clock::now();
+            LinkedList sorted = searchDistance(sortedList.head, threshold, condition, comparisons);
+            end = chrono::high_resolution_clock::now();
+
+            timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
+            memory = sizeof(ResidentNode) * sorted.getSize();
+
+            printSearchResults("Linear Search (Sorted)", sorted.getSize(), comparisons, timeTaken, memory);
+
+            printSearchTable(unsorted, "unsorted");
+            printSearchTable(sorted, "sorted");
+
+            break;
+        }
     }
 
-    case 2:
-    {
-        cout << "Searching for transport mode: " << mode << "..." << endl
-             << endl;
 
-        cout << "\n ================== Experiment 2: Search by Mode of Transportation [Linked List] ================== " << endl
-             << endl;
-
-        // Search unsorted list
-        comparisons = 0;
-        auto start = chrono::high_resolution_clock::now();
-        LinkedList unsorted = searchTransport(unsortedList.head, mode, comparisons);
-        auto end = chrono::high_resolution_clock::now();
-
-        timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
-        memory = sizeof(ResidentNode) * unsorted.getSize();
-
-        printSearchResults("Linear Search (Unsorted)", unsorted.getSize(), comparisons, timeTaken, memory);
-
-        // Search sorted list
-        comparisons = 0;
-        start = chrono::high_resolution_clock::now();
-        LinkedList sorted = searchTransport(sortedList.head, mode, comparisons);
-        end = chrono::high_resolution_clock::now();
-
-        timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
-        memory = sizeof(ResidentNode) * sorted.getSize();
-
-        printSearchResults("Linear Search (Sorted)", sorted.getSize(), comparisons, timeTaken, memory);
-
-        printSearchTable(unsorted, "unsorted");
-        printSearchTable(sorted, "sorted");
-
-        break;
-    }
-
-    case 3:
-    {
-        if (condition == 1)
-            cout << "Searching for distances greater than " << threshold << " km...\n";
-        else
-            cout << "Searching for distances less than " << threshold << " km...\n";
-
-        cout << "\n ================== Experiment 3: Search by Distance Threshold [Linked List] ================== " << endl
-             << endl;
-
-        // Search unsorted list
-        comparisons = 0;
-        auto start = chrono::high_resolution_clock::now();
-        LinkedList unsorted = searchDistance(unsortedList.head, threshold, condition, comparisons);
-        auto end = chrono::high_resolution_clock::now();
-
-        timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
-        memory = sizeof(ResidentNode) * unsorted.getSize();
-
-        printSearchResults("Linear Search (Unsorted)", unsorted.getSize(), comparisons, timeTaken, memory);
-
-        // Search sorted list
-        comparisons = 0;
-        start = chrono::high_resolution_clock::now();
-        LinkedList sorted = searchDistance(sortedList.head, threshold, condition, comparisons);
-        end = chrono::high_resolution_clock::now();
-
-        timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
-        memory = sizeof(ResidentNode) * sorted.getSize();
-
-        printSearchResults("Linear Search (Sorted)", sorted.getSize(), comparisons, timeTaken, memory);
-
-        printSearchTable(unsorted, "unsorted");
-        printSearchTable(sorted, "sorted");
-
-        break;
-    }
-    }
 }
+
+
+
