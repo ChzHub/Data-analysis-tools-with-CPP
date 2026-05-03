@@ -21,12 +21,25 @@ int getSortChoice()
         cout << "Enter your choice: ";
         cin >> choice;
 
+        if (cin.fail())
+        {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "Invalid input. Please enter a number.\n\n";
+            continue;
+        }
+
+        if (choice < 1 || choice > 4)
+        {
+            cout << "Invalid choice. Please select between 1 and 4.\n\n";
+            continue;
+        }
         return choice;
     }
 }
 
 // Print performance results of sorting algorithms
-void printSortResults(string algorithm, int comparisons, long double timeTaken, long long memory)
+void printSortResults(string algorithm, int comparisons, long long timeTaken, long long memory)
 {
     cout << algorithm << ": " << endl;
     cout << left << setw(25) << "   Number of comparisons:" << right << setw(10) << comparisons << endl;
@@ -38,7 +51,7 @@ void printSortResults(string algorithm, int comparisons, long double timeTaken, 
 // Print table sorted results
 void printSortedTable(LinkedList &list)
 {
-    cout << "===========================================================================" << endl;
+    cout << "======================================================" << endl;
     cout << left << setw(8) << "Number"
          << left << setw(8) << "ID"
          << left << setw(8) << "Age"
@@ -91,19 +104,19 @@ void runSortResults(LinkedList &list, string field)
     if (field == "AGE")
     {
         cout << endl
-             << "\n ================== Experiment 1: Sorting by Age [Linked List] ================== " << endl
+             << "==================Experiment 1: Sorting by Age==================" << endl
              << endl;
     }
     else if (field == "DISTANCE")
     {
         cout << endl
-             << "\n ================== Experiment 2: Sorting by Daily Distance [Linked List] ================== " << endl
+             << "==================Experiment 2: Sorting by Daily Distance==================" << endl
              << endl;
     }
     else if (field == "CARBON")
     {
         cout << endl
-             << "\n ================== Experiment 3: Sorting by Carbon Emission Factor [Linked List] ================== " << endl
+             << "==================Experiment 3: Sorting by Carbon Emission Factor==================" << endl
              << endl;
     }
 
@@ -114,6 +127,13 @@ void runSortResults(LinkedList &list, string field)
     comparisons = 0;
     auto start = chrono::high_resolution_clock::now();
     temp1.head = bubbleSort(temp1.head, field, comparisons);
+    temp1.tail = temp1.head;
+
+    while (temp1.tail && temp1.tail->next)
+    {
+        temp1.tail = temp1.tail->next;
+    }
+
     auto end = chrono::high_resolution_clock::now();
     timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
     memory = sizeof(bool) + sizeof(ResidentNode *) * 4;
@@ -125,7 +145,15 @@ void runSortResults(LinkedList &list, string field)
 
     comparisons = 0;
     start = chrono::high_resolution_clock::now();
-    temp2.head = mergeSort(temp2.head, field, comparisons, depth, maxDepth);
+    temp2.head = mergeSort(temp2.head, field, comparisons);
+
+    temp2.tail = temp2.head;
+
+    while (temp2.tail && temp2.tail->next)
+    {
+        temp2.tail = temp2.tail->next;
+    }
+
     end = chrono::high_resolution_clock::now();
     memory = maxDepth * sizeof(ResidentNode *) * 5;
 
@@ -141,7 +169,15 @@ void runSortResults(LinkedList &list, string field)
     maxDepth = 0;
 
     start = chrono::high_resolution_clock::now();
-    temp3.head = quickSort(temp3.head, field, comparisons, depth, maxDepth);
+    temp3.head = quickSort(temp3.head, field, comparisons);
+
+    temp3.tail = temp3.head;
+
+    while (temp3.tail && temp3.tail->next)
+    {
+        temp3.tail = temp3.tail->next;
+    }
+
     end = chrono::high_resolution_clock::now();
     memory = maxDepth * sizeof(ResidentNode *) * 7;
 
